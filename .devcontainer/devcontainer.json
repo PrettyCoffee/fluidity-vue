@@ -1,0 +1,22 @@
+{
+  "name": "fluidity-vue",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "node",
+  "postCreateCommand": "pnpm install --frozen-lockfile",
+  "forwardPorts": [5173, 4173],
+  "containerEnv": { "NODE_OPTIONS": "--dns-result-order=ipv4first" },
+  "portsAttributes": {
+    "5173": { "label": "Vite dev", "onAutoForward": "notify" },
+    "4173": { "label": "Vite preview", "onAutoForward": "notify" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Vue.volar",
+        "vitest.explorer",
+        "dbaeumer.vscode-eslint",
+        "oxc.oxc-vscode"
+      ]
+    }
+  }
+}
