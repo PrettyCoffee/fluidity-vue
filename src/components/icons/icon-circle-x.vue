@@ -8,9 +8,9 @@ export const defaultProps: IconProps = {
 }
 
 export const size = 24
-</script>
 
-<script setup lang="ts"></script>
+export default {}
+</script>
 
 <template>
   <circle cx="12" cy="12" r="10" />

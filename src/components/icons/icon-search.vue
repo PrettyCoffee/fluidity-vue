@@ -8,9 +8,9 @@ export const defaultProps: IconProps = {
 }
 
 export const size = 24
-</script>
 
-<script setup lang="ts"></script>
+export default {}
+</script>
 
 <template>
   <path d="m21 21-4.34-4.34" />
