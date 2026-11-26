@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { SearchBar } from "@/components"
-import { Accordion } from "@/components/accordion"
+import { SearchBar, TextLink, Accordion } from "@/components"
 import { useUserConfigStore } from "@/stores/user-config"
 
 const store = useUserConfigStore()
@@ -19,7 +18,7 @@ const store = useUserConfigStore()
           <Accordion.Panel>
             <ul>
               <li v-for="link in group.links" :key="link.value">
-                <a :href="link.value">{{ link.label }}</a>
+                <TextLink :href="link.value" :label="link.label" />
               </li>
             </ul>
           </Accordion.Panel>
