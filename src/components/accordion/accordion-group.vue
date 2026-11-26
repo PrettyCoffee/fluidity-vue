@@ -15,12 +15,23 @@ import { accordionGroupContextKey } from "./accordion-context"
 defineSlots<{
   default?: () => unknown
 }>()
+export interface AccordionGroupProps {
+  initialValue?: string
+}
+const props = defineProps<AccordionGroupProps>()
 
 const items = ref<string[]>([])
-const openItem = ref<string>()
-const activeItem = computed(() => openItem.value ?? items.value[0])
+const openItem = ref(props.initialValue)
+const activeItem = computed(() => {
+  if (openItem.value && items.value.includes(openItem.value))
+    return openItem.value
+  return props.initialValue ?? items.value[0]
+})
 
 const root = useTemplateRef<HTMLElement>("root")
+
+const arrayIsEqual = <T>(a: T[], b: T[]) =>
+  a.length === b.length || a.some((value, index) => value === b[index])
 
 const getItemElements = () =>
   root.value?.querySelectorAll<HTMLElement>(":scope > .accordion-item") ?? []
@@ -67,11 +78,8 @@ const syncItems = () => {
   const sorted = [...getItemElements()].flatMap(
     item => item.dataset.value ?? [],
   )
-
-  const orderChanged =
-    sorted.length !== items.value.length ||
-    sorted.some((value, index) => value !== items.value[index])
-  if (orderChanged) items.value = sorted
+  if (arrayIsEqual(items.value, sorted)) return
+  items.value = sorted
 }
 
 onMounted(() => {

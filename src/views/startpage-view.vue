@@ -1,29 +1,13 @@
 <script setup lang="ts">
-import { SearchBar, TextLink, Accordion } from "@/components"
-import { useUserConfigStore } from "@/stores/user-config"
+import { SearchBar } from "@/components"
 
-const store = useUserConfigStore()
+import LinkGroups from "./startpage/link-groups.vue"
 </script>
 
 <template>
   <div class="startpage-layout">
     <div class="main-layout">
-      <Accordion.Group>
-        <Accordion.Item
-          v-for="group in store.links"
-          :key="group.title"
-          :value="group.title"
-        >
-          <Accordion.Header>{{ group.title }}</Accordion.Header>
-          <Accordion.Panel>
-            <ul>
-              <li v-for="link in group.links" :key="link.value">
-                <TextLink :href="link.value" :label="link.label" />
-              </li>
-            </ul>
-          </Accordion.Panel>
-        </Accordion.Item>
-      </Accordion.Group>
+      <LinkGroups />
     </div>
 
     <div class="search-layout">
@@ -43,6 +27,7 @@ const store = useUserConfigStore()
   flex: 1;
   display: flex;
   margin: 3rem 6rem 3rem 6rem;
+  align-items: center;
   & > *:last-child {
     flex: 1;
   }
