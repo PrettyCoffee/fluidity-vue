@@ -13,7 +13,7 @@ export interface Theme {
 
 export const defaultTheme: Theme = {
   name: "DeathAndMilk",
-  image: "./death-and-milk.png",
+  image: "./death-and-milk.webp",
   colors: {
     bg: "#2E2E2E",
     fg: "#E6E6E6",

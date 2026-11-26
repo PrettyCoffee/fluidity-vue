@@ -2,11 +2,13 @@
 import { SearchBar } from "@/components"
 
 import LinkGroups from "./startpage/link-groups.vue"
+import MainImage from "./startpage/main-image.vue"
 </script>
 
 <template>
   <div class="startpage-layout">
     <div class="main-layout">
+      <MainImage />
       <LinkGroups />
     </div>
 
@@ -25,8 +27,9 @@ import LinkGroups from "./startpage/link-groups.vue"
 
 .main-layout {
   flex: 1;
+  gap: 6rem;
   display: flex;
-  margin: 3rem 6rem 3rem 6rem;
+  margin: 3rem 6rem;
   align-items: center;
   & > *:last-child {
     flex: 1;
