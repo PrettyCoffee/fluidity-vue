@@ -14,6 +14,8 @@ body,
   --theme-accent1: #ffb4e6;
   --theme-accent2: #b4ffe6;
 
+  accent-color: var(--theme-accent1);
+
   --color-text: var(--theme-fg);
   --color-text-muted: color-mix(in srgb, var(--theme-fg) 50%, var(--theme-bg));
 
@@ -38,6 +40,11 @@ body,
 
   --color-accent1: var(--theme-accent1);
   --color-accent2: var(--theme-accent2);
+}
+
+*::selection {
+  background: color-mix(in srgb, var(--color-accent1) 75%, transparent);
+  color: var(--color-background);
 }
 
 body {
