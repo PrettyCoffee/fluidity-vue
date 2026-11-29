@@ -28,6 +28,7 @@ const pointer = usePointerPosition(position => {
 <template>
   <div ref="root" class="image-layout">
     <img
+      alt=""
       :src="store.theme.image"
       :style="{
         '--pointer-x': pointer.x ?? 0.66,
@@ -57,6 +58,7 @@ const pointer = usePointerPosition(position => {
 }
 
 img {
+  user-select: none;
   height: 100%;
   width: 100%;
   border-radius: 1rem;
