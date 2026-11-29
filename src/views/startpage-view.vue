@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { SearchBar } from "@/components"
+import SearchBar from "@/features/search-bar/search-bar.vue"
 
 import LinkGroups from "./startpage/link-groups.vue"
 import MainImage from "./startpage/main-image.vue"
