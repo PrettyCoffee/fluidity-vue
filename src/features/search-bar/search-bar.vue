@@ -1,7 +1,17 @@
 <script lang="ts">
+import { type LinkGroup } from "@/data/links"
 import { searchQueryToken, searchEngines } from "@/data/search"
 
 import EngineButton from "./engine-button.vue"
+
+const getBookmarkUrl = (query: string, linkGroups: LinkGroup[]) => {
+  const bookmarks = Object.fromEntries(
+    linkGroups.flatMap(({ links }) =>
+      links.map(({ label, value }) => [label, value]),
+    ),
+  )
+  return bookmarks[query]
+}
 
 const getForwardingUrl = (query: string, forwards: Record<string, string>) => {
   if (forwards[query]) return forwards[query]
@@ -35,8 +45,11 @@ const userConfig = useUserConfigStore()
 
 const handleSubmit = (value: string) => {
   const { engine, forwards } = userConfig.search
+  const linkGroups = userConfig.links
   const queryUrl =
-    getForwardingUrl(value, forwards) ?? getEngineUrl(value, engine)
+    getForwardingUrl(value, forwards) ??
+    getBookmarkUrl(value, linkGroups) ??
+    getEngineUrl(value, engine)
   window.location.href = encodeURI(queryUrl)
 }
 </script>
