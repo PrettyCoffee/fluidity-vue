@@ -1,5 +1,5 @@
 import { mount } from "@vue/test-utils"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 
 import InputSearch from "./input-search.vue"
 
@@ -64,5 +64,17 @@ describe("InputSearch", () => {
     const wrapper = mountComponent()
     wrapper.vm.focus()
     expect(document.activeElement).toBe(wrapper.find("input").element)
+  })
+
+  it("passes attributes and listeners through to the input", async () => {
+    const onKeydown = vi.fn()
+    const wrapper = mount(InputSearch, {
+      attrs: { role: "combobox", onKeydown },
+    })
+    const input = wrapper.find("input")
+    expect(input.attributes("role")).toBe("combobox")
+    expect(wrapper.find("form").attributes("role")).toBeUndefined()
+    await input.trigger("keydown", { key: "ArrowDown" })
+    expect(onKeydown).toHaveBeenCalledOnce()
   })
 })

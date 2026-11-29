@@ -7,6 +7,7 @@ export interface InputSearchProps {
   placeholder?: string
   autofocus?: boolean
 }
+defineOptions({ inheritAttrs: false })
 defineProps<InputSearchProps>()
 const emit = defineEmits<{ submit: [query: string] }>()
 const query = defineModel<string>({ default: "" })
@@ -28,6 +29,7 @@ defineExpose({ focus: () => inputRef.value?.focus() })
 <template>
   <form @submit.prevent="handleSubmit" autocomplete="off">
     <input
+      v-bind="$attrs"
       v-model="query"
       ref="inputRef"
       type="search"
