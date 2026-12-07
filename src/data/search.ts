@@ -23,9 +23,10 @@ export const defaultSearch: Search = {
     github: "https://github.com/",
     youtube: "https://youtube.com/",
     [`r/${searchQueryToken}`]: `https://reddit.com/r/${searchQueryToken}`,
-    [`en:${searchQueryToken}`]: `https://www.deepl.com/translator?share=generic#en/de-de/${searchQueryToken}`,
-    [`de:${searchQueryToken}`]: `https://www.deepl.com/translator?share=generic#de/en-us/${searchQueryToken}`,
+    [`en->de:${searchQueryToken}`]: `https://www.deepl.com/translator?share=generic#en/de-de/${searchQueryToken}`,
+    [`de->en:${searchQueryToken}`]: `https://www.deepl.com/translator?share=generic#de/en-us/${searchQueryToken}`,
     [`maps:${searchQueryToken}`]: `https://duckduckgo.com/?iaxm=maps&q=${searchQueryToken}`,
     [`reddit:${searchQueryToken}`]: `https://www.reddit.com/search/?q=${searchQueryToken}`,
+    [`urban:${searchQueryToken}`]: `https://www.urbandictionary.com/define.php?term=${searchQueryToken}`,
   },
 }

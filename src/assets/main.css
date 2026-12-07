@@ -30,7 +30,7 @@ body,
   --color-background-hover: color-mix(
     in srgb,
     var(--theme-fg) 10%,
-    var(--theme-bg)
+    transparent
   );
   --color-background-press: color-mix(
     in srgb,

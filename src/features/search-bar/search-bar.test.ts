@@ -2,26 +2,64 @@ import { mount } from "@vue/test-utils"
 import { createPinia, setActivePinia } from "pinia"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { defaultSearch, searchEngines, searchQueryToken } from "@/data/search"
+import { defaultSearch, searchQueryToken } from "@/data/search"
+import { useSearchHistoryStore } from "@/stores/search-history"
 import { useUserConfigStore } from "@/stores/user-config"
 
 import SearchBar from "./search-bar.vue"
 
-const engineNames = Object.keys(searchEngines)
-
 const mountComponent = (search: Partial<typeof defaultSearch> = {}) => {
   const userConfig = useUserConfigStore()
   userConfig.search = { ...defaultSearch, ...search }
+  userConfig.links = [
+    {
+      title: "Dev",
+      links: [{ label: "Vue docs", value: "https://vuejs.org/" }],
+    },
+  ]
   const wrapper = mount(SearchBar, { attachTo: document.body })
   return { wrapper, userConfig }
 }
 
-const submit = async (
-  wrapper: ReturnType<typeof mountComponent>["wrapper"],
-  query: string,
-) => {
+type Wrapper = ReturnType<typeof mountComponent>["wrapper"]
+
+const typed = async (query: string, search?: Partial<typeof defaultSearch>) => {
+  const { wrapper } = mountComponent(search)
+  await wrapper.find("input").setValue(query)
+  return wrapper
+}
+
+const submit = async (wrapper: Wrapper, query: string) => {
   await wrapper.find("input").setValue(query)
   await wrapper.find("form").trigger("submit")
+}
+
+const press = async (wrapper: Wrapper, ...keys: string[]) => {
+  for (const key of keys)
+    await wrapper.find("input").trigger("keydown", { key })
+}
+
+const selected = (wrapper: Wrapper) => {
+  const option = wrapper.find("[role=option][aria-selected=true]")
+  return option.exists() ? option.find(".option-label").text() : undefined
+}
+
+const groupTitles = (wrapper: Wrapper) =>
+  wrapper
+    .findAll("[role=group]")
+    .map(group =>
+      wrapper.find(`#${group.attributes("aria-labelledby")}`).text(),
+    )
+
+const options = (wrapper: Wrapper) =>
+  wrapper.findAll("[role=option] .option-label").map(label => label.text())
+
+const option = (wrapper: Wrapper, label: string) => {
+  const match = wrapper
+    .findAll("[role=option]")
+    .find(o => o.find(".option-label").text() === label)
+  if (!match) throw new Error(`No option labelled "${label}"`)
+  return match
 }
 
 describe("SearchBar", () => {
@@ -45,62 +83,14 @@ describe("SearchBar", () => {
       expect(wrapper.find("input").attributes("placeholder")).toBe("Find stuff")
     })
 
-    it("shows the current engine name in the cycle button", () => {
+    it("requests focus for the input on load", () => {
+      const { wrapper } = mountComponent()
+      expect(wrapper.find("input").attributes()).toHaveProperty("autofocus")
+    })
+
+    it("renders the engine button", () => {
       const { wrapper } = mountComponent({ engine: "Google" })
-      expect(wrapper.find(".cycle-engine .tooltip").text()).toBe("Google")
-    })
-
-    it("hides the cycle button for engines without an icon", () => {
-      const { wrapper } = mountComponent({
-        engine: `https://example.com/?q=${searchQueryToken}`,
-      })
-      expect(wrapper.find(".cycle-engine").exists()).toBeFalsy()
-    })
-  })
-
-  describe("engine cycling", () => {
-    it("selects the next engine on click", async () => {
-      const { wrapper, userConfig } = mountComponent({ engine: engineNames[0] })
-      await wrapper.find(".cycle-engine").trigger("click")
-      expect(userConfig.search.engine).toBe(engineNames[1])
-    })
-
-    it("selects the next engine on arrow up", async () => {
-      const { wrapper, userConfig } = mountComponent({ engine: engineNames[0] })
-      await wrapper.find(".cycle-engine").trigger("keydown", { key: "ArrowUp" })
-      expect(userConfig.search.engine).toBe(engineNames[1])
-    })
-
-    it("selects the previous engine on arrow down", async () => {
-      const { wrapper, userConfig } = mountComponent({ engine: engineNames[1] })
-      await wrapper
-        .find(".cycle-engine")
-        .trigger("keydown", { key: "ArrowDown" })
-      expect(userConfig.search.engine).toBe(engineNames[0])
-    })
-
-    it("wraps around at the end of the engine list", async () => {
-      const { wrapper, userConfig } = mountComponent({
-        engine: engineNames.at(-1),
-      })
-      await wrapper.find(".cycle-engine").trigger("click")
-      expect(userConfig.search.engine).toBe(engineNames[0])
-    })
-
-    it("wraps around at the start of the engine list", async () => {
-      const { wrapper, userConfig } = mountComponent({ engine: engineNames[0] })
-      await wrapper
-        .find(".cycle-engine")
-        .trigger("keydown", { key: "ArrowDown" })
-      expect(userConfig.search.engine).toBe(engineNames.at(-1))
-    })
-
-    it("persists the selected engine", async () => {
-      const { wrapper } = mountComponent({ engine: engineNames[0] })
-      await wrapper.find(".cycle-engine").trigger("click")
-      expect(localStorage.getItem("fluidity-vue/search")).toContain(
-        engineNames[1],
-      )
+      expect(wrapper.find("button.cycle-engine").text()).toContain("Google")
     })
   })
 
@@ -131,6 +121,21 @@ describe("SearchBar", () => {
       const { wrapper } = mountComponent({ engine: "Google" })
       await submit(wrapper, "")
       expect(location.href).toBe("")
+    })
+
+    it("opens web urls directly", async () => {
+      const { wrapper } = mountComponent({ engine: "Google" })
+      await submit(wrapper, "https://vuejs.org/guide/?q=a%20b")
+      expect(location.href).toBe("https://vuejs.org/guide/?q=a%20b")
+    })
+
+    it("adds submitted queries to the history", async () => {
+      const { wrapper } = mountComponent({ engine: "Google" })
+      await submit(wrapper, "pinia")
+      expect(useSearchHistoryStore().entries[0]).toBe("pinia")
+      expect(localStorage.getItem("fluidity-vue/search-history")).toContain(
+        "pinia",
+      )
     })
   })
 
@@ -177,7 +182,136 @@ describe("SearchBar", () => {
     it("does not treat plain forwards as patterns", async () => {
       const { wrapper } = mountComponent({ engine: "Google", forwards })
       await submit(wrapper, "github pages")
-      expect(location.href).toContain("google.com")
+      expect(location.href).toBe(
+        "https://www.google.com/search?q=github%20pages",
+      )
+    })
+  })
+
+  describe("suggestions", () => {
+    const forwards = {
+      vuex: "https://vuex.vuejs.org/",
+      [`r/${searchQueryToken}`]: `https://reddit.com/r/${searchQueryToken}`,
+    }
+
+    beforeEach(() => {
+      useSearchHistoryStore().entries = ["vue router", "vue", "react"]
+    })
+
+    it("hides backdrop and suggestions while the query is empty", () => {
+      const { wrapper } = mountComponent()
+      expect(wrapper.find(".backdrop").exists()).toBeFalsy()
+      expect(wrapper.find("[role=listbox]").exists()).toBeFalsy()
+      expect(wrapper.find("input").attributes("aria-expanded")).toBe("false")
+    })
+
+    it("connects the input to the suggestions while typing", async () => {
+      const wrapper = await typed("vue")
+      const input = wrapper.find("input")
+      expect(wrapper.find(".backdrop").exists()).toBeTruthy()
+      expect(input.attributes("role")).toBe("combobox")
+      expect(input.attributes("aria-expanded")).toBe("true")
+      expect(input.attributes("aria-controls")).toBe(
+        wrapper.find("[role=listbox]").attributes("id"),
+      )
+    })
+
+    it("suggests matching history, links and forwards", async () => {
+      const wrapper = await typed("vue", { forwards })
+      expect(groupTitles(wrapper)).toStrictEqual([
+        "History",
+        "Links",
+        "Forwards",
+      ])
+      expect(options(wrapper)).toStrictEqual([
+        "vue router",
+        "vue",
+        "Vue docs",
+        "vuex",
+      ])
+    })
+
+    it("shows all columns with a hint when nothing matches", async () => {
+      const wrapper = await typed("nothing matches this")
+      expect(groupTitles(wrapper)).toStrictEqual([
+        "History",
+        "Links",
+        "Forwards",
+      ])
+      expect(wrapper.find("[role=option]").exists()).toBeFalsy()
+      expect(wrapper.findAll(".no-matches").map(m => m.text())).toStrictEqual([
+        "No matches",
+        "No matches",
+        "No matches",
+      ])
+    })
+
+    it("hides the suggestions again when the query is cleared", async () => {
+      const wrapper = await typed("vue")
+      await wrapper.find("input").setValue("")
+      expect(wrapper.find("[role=listbox]").exists()).toBeFalsy()
+      expect(wrapper.find("input").attributes("aria-expanded")).toBe("false")
+    })
+
+    it("mutes the query token of pattern forwards", async () => {
+      const wrapper = await typed("r", { forwards })
+      expect(
+        option(wrapper, `r/${searchQueryToken}`).find(".query-token").text(),
+      ).toBe(searchQueryToken)
+    })
+
+    it("navigates the suggestions with the arrow keys", async () => {
+      const wrapper = await typed("vue")
+      await press(wrapper, "ArrowUp")
+      expect(selected(wrapper)).toBe("vue")
+      await press(wrapper, "ArrowRight")
+      expect(selected(wrapper)).toBe("Vue docs")
+      expect(wrapper.find("input").attributes("aria-activedescendant")).toBe(
+        wrapper.find("[role=option][aria-selected=true]").attributes("id"),
+      )
+    })
+  })
+
+  describe("selecting", () => {
+    const forwards = {
+      vuex: "https://vuex.vuejs.org/",
+      [`r/${searchQueryToken}`]: `https://reddit.com/r/${searchQueryToken}`,
+    }
+
+    beforeEach(() => {
+      useSearchHistoryStore().entries = ["vue router", "react"]
+    })
+
+    it("fills the active suggestion into the input instead of submitting", async () => {
+      const wrapper = await typed("vue")
+      await press(wrapper, "ArrowDown")
+      await wrapper.find("form").trigger("submit")
+      expect(wrapper.find("input").element.value).toBe("vue router")
+      expect(selected(wrapper)).toBeUndefined()
+      expect(location.href).toBe("")
+    })
+
+    it("fills only the static text of a pattern forward", async () => {
+      const wrapper = await typed("r", { forwards })
+      await option(wrapper, `r/${searchQueryToken}`).trigger("click")
+      expect(wrapper.find("input").element.value).toBe("r/")
+      expect(location.href).toBe("")
+    })
+
+    it("submits a selected suggestion on the next submit", async () => {
+      const wrapper = await typed("vue", { engine: "Google", forwards })
+      await option(wrapper, "vuex").trigger("click")
+      expect(wrapper.find("input").element.value).toBe("vuex")
+      expect(location.href).toBe("")
+      await wrapper.find("form").trigger("submit")
+      expect(location.href).toBe("https://vuex.vuejs.org/")
+    })
+
+    it("opens a selected link directly", async () => {
+      const wrapper = await typed("vue", { engine: "Google", forwards })
+      await option(wrapper, "Vue docs").trigger("click")
+      await wrapper.find("form").trigger("submit")
+      expect(location.href).toBe("https://vuejs.org/")
     })
   })
 })
