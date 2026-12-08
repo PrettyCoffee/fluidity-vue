@@ -6,12 +6,13 @@ export interface IconButtonProps {
   icon: SvgIconProps["name"]
   type?: "reset" | "submit" | "button"
   label: string
+  size?: "md" | "sm"
 }
 defineProps<IconButtonProps>()
 </script>
 
 <template>
-  <button :type="type">
+  <button :type="type" :class="{ 'small-button': size === 'sm' }">
     <VisuallyHidden>{{ label }}</VisuallyHidden>
     <SvgIcon :name="icon" size="1.25rem" />
   </button>
@@ -19,8 +20,13 @@ defineProps<IconButtonProps>()
 
 <style scoped>
 button {
-  height: 2rem;
-  width: 2rem;
+  height: 2.5rem;
+  width: 2.5rem;
+
+  &.small-button {
+    height: 2rem;
+    width: 2rem;
+  }
 
   display: inline-flex;
   align-items: center;

@@ -97,7 +97,7 @@ onMounted(() => {
 .top-bar {
   display: flex;
   align-items: center;
-  padding: 0.125rem 0.5rem 0.25rem 1.125rem;
+  padding: 0.125rem 0.125rem 0.25rem 1.125rem;
   color: var(--color-text);
   background: var(--color-background);
 }

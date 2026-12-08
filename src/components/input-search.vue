@@ -43,6 +43,7 @@ defineExpose({ focus: () => inputRef.value?.focus() })
       type="reset"
       icon="circle-x"
       label="Clear search"
+      size="sm"
       @click="handleReset"
     />
 
@@ -51,6 +52,7 @@ defineExpose({ focus: () => inputRef.value?.focus() })
       type="submit"
       icon="search"
       label="Submit search"
+      size="sm"
     />
   </form>
 </template>
