@@ -11,4 +11,5 @@ const app = createApp(App)
 app.use(createPinia())
 app.use(router)
 
+await router.isReady() // skip initial route transition
 app.mount("#app")

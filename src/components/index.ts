@@ -1,6 +1,8 @@
 export { Accordion } from "./accordion"
+export { default as IconButton } from "./icon-button.vue"
 export { default as InputSearch } from "./input-search.vue"
 export { default as SvgIcon, type SvgIconProps } from "./icons/svg-icon.vue"
+export { Tabs } from "./tabs"
 export { default as TextLink } from "./text-link.vue"
 export { default as VisuallyHidden } from "./visually-hidden.vue"
 export { default as WorkInProgress } from "./work-in-progress.vue"

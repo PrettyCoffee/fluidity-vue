@@ -6,6 +6,8 @@ import * as Ecosia from "./icon-ecosia.vue"
 import * as Google from "./icon-google.vue"
 import { type IconProps } from "./icon-props"
 import * as Search from "./icon-search.vue"
+import * as Settings from "./icon-settings.vue"
+import * as X from "./icon-x.vue"
 
 const icons = {
   brave: Brave,
@@ -14,6 +16,8 @@ const icons = {
   google: Google,
   search: Search,
   "circle-x": CircleX,
+  settings: Settings,
+  xmark: X,
 }
 </script>
 

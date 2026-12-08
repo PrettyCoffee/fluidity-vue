@@ -8,14 +8,26 @@ body,
   height: 100%;
 }
 
+#app {
+  display: grid;
+  overflow: hidden;
+}
+
 :root {
   --theme-bg: #2e2e2e;
   --theme-fg: #e6e6e6;
   --theme-accent1: #ffb4e6;
   --theme-accent2: #b4ffe6;
 
+  --color-accent1: var(--theme-accent1);
+  --color-accent2: var(--theme-accent2);
   accent-color: var(--theme-accent1);
 
+  font-family: Quicksand, sans-serif;
+}
+
+:root,
+[data-theme-default] {
   --color-text: var(--theme-fg);
   --color-text-muted: color-mix(in srgb, var(--theme-fg) 50%, var(--theme-bg));
 
@@ -38,18 +50,49 @@ body,
     var(--theme-bg)
   );
 
-  --color-accent1: var(--theme-accent1);
-  --color-accent2: var(--theme-accent2);
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+[data-theme-invert] {
+  --color-text: var(--theme-bg);
+  --color-text-muted: color-mix(in srgb, var(--theme-bg) 50%, var(--theme-fg));
+
+  --color-stroke: var(--theme-bg);
+  --color-stroke-muted: color-mix(
+    in srgb,
+    var(--theme-bg) 50%,
+    var(--theme-fg)
+  );
+
+  --color-background: var(--theme-fg);
+  --color-background-hover: color-mix(
+    in srgb,
+    var(--theme-bg) 10%,
+    transparent
+  );
+  --color-background-press: color-mix(
+    in srgb,
+    var(--theme-bg) 20%,
+    var(--theme-fg)
+  );
+
+  --color-accent1: color-mix(
+    in srgb,
+    var(--theme-accent1) 50%,
+    var(--theme-bg)
+  );
+  --color-accent2: color-mix(
+    in srgb,
+    var(--theme-accent2) 50%,
+    var(--theme-bg)
+  );
+
+  color: var(--color-text);
+  background: var(--color-background);
 }
 
 *::selection {
   background: color-mix(in srgb, var(--color-accent1) 75%, transparent);
   color: var(--color-background);
-}
-
-body {
-  color: var(--color-text);
-  background: var(--color-background);
-  accent-color: var(--color-accent1);
-  font-family: Quicksand, sans-serif;
 }

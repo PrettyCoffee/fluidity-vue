@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { RouterLink } from "vue-router"
+
+import { IconButton } from "@/components"
 import SearchBar from "@/features/search-bar/search-bar.vue"
 
 import LinkGroups from "./startpage/link-groups.vue"
@@ -7,6 +10,15 @@ import MainImage from "./startpage/main-image.vue"
 
 <template>
   <div class="startpage-layout">
+    <RouterLink v-slot="{ navigate }" :to="{ name: 'settings' }" custom>
+      <IconButton
+        class="settings-button"
+        icon="settings"
+        label="Settings"
+        @click="navigate"
+      />
+    </RouterLink>
+
     <div class="main-layout">
       <MainImage />
       <LinkGroups />
@@ -23,6 +35,12 @@ import MainImage from "./startpage/main-image.vue"
   height: 100%;
   display: flex;
   flex-direction: column;
+}
+
+.settings-button {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
 }
 
 .main-layout {

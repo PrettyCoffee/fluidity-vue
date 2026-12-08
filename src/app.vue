@@ -16,7 +16,37 @@ watchEffect(() => {
 </script>
 
 <template>
-  <RouterView />
+  <RouterView v-slot="{ Component, route }">
+    <Transition :name="route.name === 'settings' ? 'settings' : 'main'">
+      <component :is="Component" :key="route.path" class="route" />
+    </Transition>
+  </RouterView>
 </template>
 
-<style scoped></style>
+<style scoped>
+.route {
+  grid-area: 1 / 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .settings-enter-active,
+  .settings-leave-active,
+  .main-enter-active,
+  .main-leave-active {
+    transition: 300ms ease-out;
+    transition-property: transform, opacity;
+  }
+}
+
+.settings-enter-from,
+.main-leave-to {
+  transform: scale(1.25);
+  opacity: 0;
+}
+
+.settings-leave-to,
+.main-enter-from {
+  transform: scale(0.75);
+  opacity: 0;
+}
+</style>
