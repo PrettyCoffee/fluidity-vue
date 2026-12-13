@@ -1,22 +1,36 @@
 <script lang="ts">
 import * as Brave from "./icon-brave.vue"
+import * as ChevronDown from "./icon-chevron-down.vue"
+import * as ChevronUp from "./icon-chevron-up.vue"
 import * as CircleX from "./icon-circle-x.vue"
 import * as DuckDuckGo from "./icon-duckduckgo.vue"
 import * as Ecosia from "./icon-ecosia.vue"
+import * as Edit from "./icon-edit.vue"
 import * as Google from "./icon-google.vue"
+import * as Plus from "./icon-plus.vue"
 import { type IconProps } from "./icon-props"
+import * as Save from "./icon-save.vue"
 import * as Search from "./icon-search.vue"
 import * as Settings from "./icon-settings.vue"
+import * as Trash from "./icon-trash.vue"
+import * as Undo from "./icon-undo.vue"
 import * as X from "./icon-x.vue"
 
 const icons = {
   brave: Brave,
+  "chevron-down": ChevronDown,
+  "chevron-up": ChevronUp,
+  "circle-x": CircleX,
   duckduckgo: DuckDuckGo,
   ecosia: Ecosia,
+  edit: Edit,
   google: Google,
+  plus: Plus,
+  save: Save,
   search: Search,
-  "circle-x": CircleX,
   settings: Settings,
+  trash: Trash,
+  undo: Undo,
   xmark: X,
 }
 </script>
