@@ -13,6 +13,7 @@ const mountComponent = (search: Partial<typeof defaultSearch> = {}) => {
   userConfig.search = { ...defaultSearch, ...search }
   userConfig.links = [
     {
+      id: "1",
       title: "Dev",
       links: [{ label: "Vue docs", value: "https://vuejs.org/" }],
     },

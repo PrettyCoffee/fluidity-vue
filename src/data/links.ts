@@ -4,12 +4,14 @@ export interface LinkItem {
 }
 
 export interface LinkGroup {
+  id: string
   title: string
   links: LinkItem[]
 }
 
 export const defaultLinks: LinkGroup[] = [
   {
+    id: crypto.randomUUID(),
     title: "Reddit",
     links: [
       {
@@ -27,6 +29,7 @@ export const defaultLinks: LinkGroup[] = [
     ],
   },
   {
+    id: crypto.randomUUID(),
     title: "Design",
     links: [
       {
@@ -44,6 +47,7 @@ export const defaultLinks: LinkGroup[] = [
     ],
   },
   {
+    id: crypto.randomUUID(),
     title: "Music",
     links: [
       {

@@ -22,6 +22,7 @@ describe("useSuggestions", () => {
     const userConfig = useUserConfigStore()
     userConfig.links = [
       {
+        id: "1",
         title: "Dev",
         links: [
           { label: "Vue docs", value: "https://vuejs.org/" },

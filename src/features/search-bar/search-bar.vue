@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, useId } from "vue"
 
-import InputSearch from "@/components/input-search.vue"
+import { InputSearch } from "@/components"
 import { searchEngines, searchQueryToken } from "@/data/search.ts"
 import { useSearchHistoryStore } from "@/stores/search-history"
 import { useUserConfigStore } from "@/stores/user-config"

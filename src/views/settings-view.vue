@@ -3,8 +3,11 @@ import { onMounted, useTemplateRef } from "vue"
 import { useRouter } from "vue-router"
 
 import { IconButton, Tabs } from "@/components"
+import SettingsLinks from "@/features/settings-links/settings-links.vue"
+import { useUserConfigStore } from "@/stores/user-config"
 
 const router = useRouter()
+const userConfig = useUserConfigStore()
 
 const tabs = [
   { value: "links", label: "Links" },
@@ -48,7 +51,10 @@ onMounted(() => {
 
       <div class="content">
         <Tabs.Panel value="links" class="panel">
-          <div class="settings-links" />
+          <SettingsLinks
+            :linkGroups="userConfig.links"
+            @update:linkGroups="userConfig.setLinks"
+          />
         </Tabs.Panel>
         <Tabs.Panel value="appearance" class="panel">
           <div class="settings-appearance" />

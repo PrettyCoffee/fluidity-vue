@@ -9,6 +9,7 @@ import type { LinkGroup } from "@/data/links"
 
 const groups: LinkGroup[] = [
   {
+    id: "1",
     title: "Dev",
     links: [
       { label: "GitHub", value: "https://github.com/" },
@@ -16,6 +17,7 @@ const groups: LinkGroup[] = [
     ],
   },
   {
+    id: "2",
     title: "News",
     links: [{ label: "Hacker News", value: "https://news.ycombinator.com/" }],
   },
