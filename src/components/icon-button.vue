@@ -22,6 +22,7 @@ defineProps<IconButtonProps>()
 button {
   height: 2.5rem;
   width: 2.5rem;
+  flex-shrink: 0;
 
   &.small-button {
     height: 2rem;
