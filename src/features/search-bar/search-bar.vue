@@ -47,7 +47,7 @@ const getForwardingUrl = (query: string, forwards: Record<string, string>) => {
 const columns = useSuggestions(query)
 
 const { active, activeItem, comboboxAttrs, moveVertical, moveHorizontal } =
-  useSuggestionNavigation(listId, columns)
+  useSuggestionNavigation(listId, query, columns)
 
 const select = (suggestion: Suggestion) => {
   query.value = suggestion.value

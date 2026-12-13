@@ -8,28 +8,35 @@ const columnsOf = (...lengths: number[]) =>
     items: Array.from({ length }, (_, row) => `${column}-${row}`),
   }))
 
-const setup = (...lengths: number[]) => {
-  const columns = ref(columnsOf(...lengths))
-  return { columns, ...useSuggestionNavigation("list", columns) }
+const setup = (config: { query?: string; columns?: number[] }) => {
+  const query = ref(config.query ?? "")
+  const columns = ref(columnsOf(...(config.columns ?? [])))
+  return { columns, ...useSuggestionNavigation("list", query, columns) }
 }
 
 const arrow = () => new KeyboardEvent("keydown", { cancelable: true })
 
 describe("useSuggestionNavigation", () => {
   it("enters the first column at the top when moving down", () => {
-    const { moveVertical, activeItem } = setup(3, 1)
+    const { moveVertical, activeItem } = setup({
+      query: "query",
+      columns: [3, 1],
+    })
     moveVertical(1)
     expect(activeItem.value).toBe("0-0")
   })
 
   it("enters the first column at the bottom when moving up", () => {
-    const { moveVertical, activeItem } = setup(3, 1)
+    const { moveVertical, activeItem } = setup({
+      query: "query",
+      columns: [3, 1],
+    })
     moveVertical(-1)
     expect(activeItem.value).toBe("0-2")
   })
 
   it("leaves the column at either end", () => {
-    const { moveVertical, activeItem } = setup(2)
+    const { moveVertical, activeItem } = setup({ query: "query", columns: [2] })
     moveVertical(1)
     moveVertical(1)
     expect(activeItem.value).toBe("0-1")
@@ -42,25 +49,31 @@ describe("useSuggestionNavigation", () => {
   })
 
   it("enters the first non-empty column", () => {
-    const { moveVertical, activeItem } = setup(0, 2)
+    const { moveVertical, activeItem } = setup({
+      query: "query",
+      columns: [0, 2],
+    })
     moveVertical(-1)
     expect(activeItem.value).toBe("1-1")
   })
 
   it("does nothing without items", () => {
-    const { moveVertical, active } = setup(0, 0)
+    const { moveVertical, active } = setup({ query: "query", columns: [0, 0] })
     moveVertical(1)
     expect(active.value).toBeUndefined()
   })
 
   it("does nothing without columns", () => {
-    const { moveVertical, active } = setup()
+    const { moveVertical, active } = setup({ query: "query" })
     moveVertical(1)
     expect(active.value).toBeUndefined()
   })
 
   it("moves between columns, keeping the row where possible", () => {
-    const { moveVertical, moveHorizontal, activeItem } = setup(3, 1, 2)
+    const { moveVertical, moveHorizontal, activeItem } = setup({
+      query: "query",
+      columns: [3, 1, 2],
+    })
     moveVertical(-1)
     moveHorizontal(arrow(), 1)
     expect(activeItem.value).toBe("1-0")
@@ -74,7 +87,10 @@ describe("useSuggestionNavigation", () => {
   })
 
   it("skips empty columns when moving between columns", () => {
-    const { moveVertical, moveHorizontal, activeItem } = setup(1, 0, 1, 0)
+    const { moveVertical, moveHorizontal, activeItem } = setup({
+      query: "query",
+      columns: [1, 0, 1, 0],
+    })
     moveVertical(1)
     moveHorizontal(arrow(), 1)
     expect(activeItem.value).toBe("2-0")
@@ -85,7 +101,10 @@ describe("useSuggestionNavigation", () => {
   })
 
   it("only prevents horizontal key defaults while an item is active", () => {
-    const { moveVertical, moveHorizontal } = setup(1, 1)
+    const { moveVertical, moveHorizontal } = setup({
+      query: "query",
+      columns: [1, 1],
+    })
     const idle = arrow()
     moveHorizontal(idle, 1)
     expect(idle.defaultPrevented).toBeFalsy()
@@ -97,7 +116,10 @@ describe("useSuggestionNavigation", () => {
   })
 
   it("resets the active item when the columns change", async () => {
-    const { columns, moveVertical, active } = setup(2)
+    const { columns, moveVertical, active } = setup({
+      query: "query",
+      columns: [2],
+    })
     moveVertical(1)
     columns.value = columnsOf(2)
     await nextTick()
@@ -105,7 +127,10 @@ describe("useSuggestionNavigation", () => {
   })
 
   it("provides combobox attributes for the input", () => {
-    const { moveVertical, comboboxAttrs } = setup(2)
+    const { moveVertical, comboboxAttrs } = setup({
+      query: "query",
+      columns: [2],
+    })
     expect(comboboxAttrs.value).toMatchObject({
       role: "combobox",
       "aria-expanded": true,
@@ -117,7 +142,7 @@ describe("useSuggestionNavigation", () => {
   })
 
   it("marks the combobox as collapsed without columns", () => {
-    const { comboboxAttrs } = setup()
+    const { comboboxAttrs } = setup({ query: "query" })
     expect(comboboxAttrs.value).toMatchObject({
       "aria-expanded": false,
       "aria-controls": undefined,

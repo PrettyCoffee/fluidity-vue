@@ -1,4 +1,11 @@
-import { computed, type MaybeRefOrGetter, ref, toValue, watch } from "vue"
+import {
+  computed,
+  type MaybeRefOrGetter,
+  type Ref,
+  ref,
+  toValue,
+  watch,
+} from "vue"
 
 export interface SuggestionPosition {
   column: number
@@ -12,6 +19,7 @@ export const getSuggestionId = (
 
 export const useSuggestionNavigation = <T>(
   listId: string,
+  query: Ref<string>,
   columns: MaybeRefOrGetter<{ items: T[] }[]>,
 ) => {
   const active = ref<SuggestionPosition>()
@@ -38,7 +46,7 @@ export const useSuggestionNavigation = <T>(
   )
 
   const comboboxAttrs = computed(() => {
-    const expanded = toValue(columns).length > 0
+    const expanded = !!query.value && toValue(columns).length > 0
     return {
       role: "combobox",
       "aria-autocomplete": "list",
