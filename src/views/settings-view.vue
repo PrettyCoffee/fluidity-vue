@@ -3,6 +3,7 @@ import { onMounted, useTemplateRef } from "vue"
 import { useRouter } from "vue-router"
 
 import { IconButton, Tabs } from "@/components"
+import SettingsAppearance from "@/features/settings-appearance/settings-appearance.vue"
 import SettingsLinks from "@/features/settings-links/settings-links.vue"
 import { useUserConfigStore } from "@/stores/user-config"
 
@@ -57,7 +58,13 @@ onMounted(() => {
           />
         </Tabs.Panel>
         <Tabs.Panel value="appearance" class="panel">
-          <div class="settings-appearance" />
+          <SettingsAppearance
+            :currentTheme="userConfig.currentTheme"
+            :themeConfig="userConfig.themeConfig"
+            :themes="userConfig.themes"
+            @update:themeConfig="userConfig.setThemeConfig"
+            @update:themes="userConfig.setThemes"
+          />
         </Tabs.Panel>
         <Tabs.Panel value="search" class="panel">
           <div class="settings-search" />

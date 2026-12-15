@@ -1,4 +1,4 @@
-interface Colors {
+export interface Colors {
   bg: string
   fg: string
   accent1: string

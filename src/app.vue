@@ -26,6 +26,8 @@ watchEffect(() => {
 <style scoped>
 .route {
   grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
