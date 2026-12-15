@@ -47,3 +47,11 @@ export const themes: Theme[] = [
     },
   },
 ]
+
+export interface ThemeConfig {
+  current: string
+}
+
+export const defaultThemeConfig: ThemeConfig = {
+  current: defaultTheme.name,
+}

@@ -6,7 +6,7 @@ import { useUserConfigStore } from "./stores/user-config"
 
 const userConfig = useUserConfigStore()
 watchEffect(() => {
-  const { colors } = userConfig.theme
+  const { colors } = userConfig.currentTheme
   const root = document.documentElement
   root.style.setProperty("--theme-bg", colors.bg)
   root.style.setProperty("--theme-fg", colors.fg)

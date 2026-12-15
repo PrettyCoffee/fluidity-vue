@@ -29,7 +29,7 @@ const pointer = usePointerPosition(position => {
   <div ref="root" class="image-layout">
     <img
       alt=""
-      :src="store.theme.image"
+      :src="store.currentTheme.image"
       :style="{
         '--pointer-x': pointer.x ?? 0.66,
         '--pointer-y': pointer.y ?? -0.33,

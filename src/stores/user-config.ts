@@ -2,26 +2,45 @@ import { defineStore } from "pinia"
 
 import { defaultLinks, type LinkGroup } from "@/data/links"
 import { defaultSearch, type Search } from "@/data/search"
-import { defaultTheme, type Theme } from "@/data/themes"
+import {
+  themes,
+  defaultThemeConfig,
+  defaultTheme,
+  type Theme,
+  type ThemeConfig,
+} from "@/data/themes"
 import { LocalStorage } from "@/utils/local-storage"
 
 const storage = {
-  theme: new LocalStorage("theme", defaultTheme),
+  themeConfig: new LocalStorage("theme-config", defaultThemeConfig),
+  themes: new LocalStorage("themes", themes),
   search: new LocalStorage("search", defaultSearch),
   links: new LocalStorage("links", defaultLinks),
 }
 
 export const useUserConfigStore = defineStore("user-config", {
   state: () => ({
-    theme: storage.theme.get(),
+    themeConfig: storage.themeConfig.get(),
+    themes: storage.themes.get(),
     search: storage.search.get(),
     links: storage.links.get(),
   }),
 
+  getters: {
+    currentTheme: ({ themes, themeConfig }) =>
+      themes.find(({ name }) => name === themeConfig.current) ??
+      themes[0] ??
+      defaultTheme,
+  },
+
   actions: {
-    setTheme(theme: Partial<Theme>) {
-      this.theme = { ...this.theme, ...theme }
-      storage.theme.set(this.theme)
+    setThemeConfig(themeConfig: Partial<ThemeConfig>) {
+      this.themeConfig = { ...this.themeConfig, ...themeConfig }
+      storage.themeConfig.set(this.themeConfig)
+    },
+    setThemes(themes: Theme[]) {
+      this.themes = themes
+      storage.themes.set(this.themes)
     },
     setSearch(search: Partial<Search>) {
       this.search = { ...this.search, ...search }
