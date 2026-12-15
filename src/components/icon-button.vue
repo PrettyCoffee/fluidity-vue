@@ -7,12 +7,17 @@ export interface IconButtonProps {
   type?: "reset" | "submit" | "button"
   label: string
   size?: "md" | "sm"
+  disabled?: boolean
 }
 defineProps<IconButtonProps>()
 </script>
 
 <template>
-  <button :type="type" :class="{ 'small-button': size === 'sm' }">
+  <button
+    :type="type"
+    :disabled="disabled"
+    :class="{ 'small-button': size === 'sm' }"
+  >
     <VisuallyHidden>{{ label }}</VisuallyHidden>
     <SvgIcon :name="icon" size="1.25rem" />
   </button>
@@ -36,12 +41,17 @@ button {
   border-radius: 0.5rem;
   color: var(--color-stroke-muted);
 
-  &:hover {
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &:hover:not(:disabled) {
     color: var(--color-stroke);
     background: var(--color-background-hover);
   }
 
-  &:active {
+  &:active:not(:disabled) {
     color: var(--color-stroke);
     background: var(--color-background-press);
   }
