@@ -72,11 +72,13 @@ const moveLink = (linkIndex: number, direction: 1 | -1) => {
 
       <IconButton
         icon="plus"
+        no-glitch
         :label="`Add link to group '${props.title}'`"
         @click="addLink()"
       />
       <IconButton
         icon="trash"
+        no-glitch
         :label="`Delete group '${props.title}'`"
         @click="emit('delete')"
       />

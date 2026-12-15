@@ -2,7 +2,7 @@
 import { onMounted, useTemplateRef } from "vue"
 import { useRouter } from "vue-router"
 
-import { IconButton, Tabs } from "@/components"
+import { GlitchEffect, IconButton, Tabs } from "@/components"
 import SettingsAppearance from "@/features/settings-appearance/settings-appearance.vue"
 import SettingsLinks from "@/features/settings-links/settings-links.vue"
 import { useUserConfigStore } from "@/stores/user-config"
@@ -41,7 +41,7 @@ onMounted(() => {
             class="tab"
             :value="tab.value"
           >
-            {{ tab.label }}
+            <GlitchEffect>{{ tab.label }}</GlitchEffect>
           </Tabs.Tab>
         </Tabs.List>
 
@@ -140,7 +140,7 @@ h1 {
     outline: 2px solid var(--color-accent1);
   }
 
-  &[aria-selected="true"] {
+  &[aria-selected="true"] * {
     color: var(--color-text);
     text-decoration: underline 3px var(--color-accent1);
     text-underline-offset: 0.375rem;

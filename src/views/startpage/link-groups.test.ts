@@ -3,6 +3,7 @@ import { createPinia, setActivePinia } from "pinia"
 import { beforeEach, describe, expect, it } from "vitest"
 
 import { useUserConfigStore } from "@/stores/user-config"
+import { accessibleText } from "@/utils/accessible-text"
 
 import LinkGroups from "./link-groups.vue"
 import type { LinkGroup } from "@/data/links"
@@ -43,7 +44,7 @@ describe("LinkGroups", () => {
     const linksOf = (index: number) =>
       panels[index]
         ?.findAll("a")
-        .map(link => [link.text(), link.attributes("href")])
+        .map(link => [accessibleText(link.element), link.attributes("href")])
 
     expect(linksOf(0)).toStrictEqual([
       ["GitHub", "https://github.com/"],

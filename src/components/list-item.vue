@@ -45,6 +45,7 @@ const props = withDefaults(
         :key="action.label"
         type="button"
         size="md"
+        no-glitch
         :icon="action.icon"
         :label="action.label"
         @click="action.onClick()"

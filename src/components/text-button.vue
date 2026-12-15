@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import GlitchEffect from "./glitch-effect.vue"
 import SvgIcon, { type SvgIconProps } from "./icons/svg-icon.vue"
 
 export interface TextButtonProps {
   type?: "reset" | "submit" | "button"
   icon?: SvgIconProps["name"]
+  noGlitch?: boolean
 }
 defineProps<TextButtonProps>()
 
@@ -14,8 +16,10 @@ defineSlots<{
 
 <template>
   <button class="text-button" :type="type">
-    <SvgIcon v-if="icon" :name="icon" size="1.25rem" />
-    <slot />
+    <GlitchEffect :disabled="noGlitch">
+      <SvgIcon v-if="icon" :name="icon" size="1.25rem" />
+      <slot />
+    </GlitchEffect>
   </button>
 </template>
 

@@ -31,6 +31,11 @@ describe("IconButton", () => {
     expect(wrapper.find("button").attributes("type")).toBe(type)
   })
 
+  it("renders no glitch copies of the icon with noGlitch", () => {
+    expect(mountComponent().findAll("svg")).toHaveLength(3)
+    expect(mountComponent({ noGlitch: true }).findAll("svg")).toHaveLength(1)
+  })
+
   it("emits click events", async () => {
     const wrapper = mountComponent()
     await wrapper.find("button").trigger("click")

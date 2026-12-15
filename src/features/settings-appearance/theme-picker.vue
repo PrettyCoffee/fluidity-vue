@@ -45,6 +45,7 @@ const sortedThemes = computed(() =>
         <IconButton
           size="sm"
           icon="trash"
+          no-glitch
           :label="`Delete theme '${theme.name}'`"
           @click="emit('deleteTheme', theme.name)"
         />

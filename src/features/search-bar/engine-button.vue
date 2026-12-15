@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { computed } from "vue"
 
-import { SvgIcon, type SvgIconProps, VisuallyHidden } from "@/components"
+import {
+  GlitchEffect,
+  SvgIcon,
+  type SvgIconProps,
+  VisuallyHidden,
+} from "@/components"
 import { searchEngines } from "@/data/search"
 import { useUserConfigStore } from "@/stores/user-config"
 
@@ -41,7 +46,9 @@ const iconName = computed(() => icons[userConfig.search.engine] ?? "search")
     <div class="tooltip">
       {{ userConfig.search.engine }}
     </div>
-    <SvgIcon :name="iconName" size="2.5rem" />
+    <GlitchEffect>
+      <SvgIcon :name="iconName" size="2.5rem" />
+    </GlitchEffect>
   </button>
 </template>
 

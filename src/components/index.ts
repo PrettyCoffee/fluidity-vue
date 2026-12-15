@@ -1,4 +1,5 @@
 export { Accordion } from "./accordion"
+export { default as GlitchEffect } from "./glitch-effect.vue"
 export { default as IconButton } from "./icon-button.vue"
 export { default as InputColor } from "./input-color.vue"
 export { default as InputLabel } from "./input-label.vue"

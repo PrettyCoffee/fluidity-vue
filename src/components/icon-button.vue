@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GlitchEffect from "./glitch-effect.vue"
 import SvgIcon, { type SvgIconProps } from "./icons/svg-icon.vue"
 import VisuallyHidden from "./visually-hidden.vue"
 
@@ -8,6 +9,7 @@ export interface IconButtonProps {
   label: string
   size?: "md" | "sm"
   disabled?: boolean
+  noGlitch?: boolean
 }
 defineProps<IconButtonProps>()
 </script>
@@ -19,7 +21,9 @@ defineProps<IconButtonProps>()
     :class="{ 'small-button': size === 'sm' }"
   >
     <VisuallyHidden>{{ label }}</VisuallyHidden>
-    <SvgIcon :name="icon" size="1.25rem" />
+    <GlitchEffect :disabled="noGlitch">
+      <SvgIcon :name="icon" size="1.25rem" />
+    </GlitchEffect>
   </button>
 </template>
 

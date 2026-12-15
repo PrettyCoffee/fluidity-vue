@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest"
 import { defineComponent } from "vue"
 import { createMemoryHistory, createRouter } from "vue-router"
 
+import { accessibleText } from "@/utils/accessible-text"
+
 import SettingsView from "./settings-view.vue"
 
 const mountComponent = async () => {
@@ -24,7 +26,9 @@ const mountComponent = async () => {
 type Wrapper = Awaited<ReturnType<typeof mountComponent>>["wrapper"]
 
 const tab = (wrapper: Wrapper, label: string) => {
-  const match = wrapper.findAll("[role=tab]").find(t => t.text() === label)
+  const match = wrapper
+    .findAll("[role=tab]")
+    .find(t => accessibleText(t.element) === label)
   if (!match) throw new Error(`No tab labelled "${label}"`)
   return match
 }
@@ -42,11 +46,9 @@ describe("SettingsView", () => {
   it("renders the title and all tabs", async () => {
     const { wrapper } = await mountComponent()
     expect(wrapper.find("h1").text()).toBe("Settings")
-    expect(wrapper.findAll("[role=tab]").map(t => t.text())).toStrictEqual([
-      "Links",
-      "Appearance",
-      "Searchbar",
-    ])
+    expect(
+      wrapper.findAll("[role=tab]").map(t => accessibleText(t.element)),
+    ).toStrictEqual(["Links", "Appearance", "Searchbar"])
   })
 
   it("opens the links tab and focuses it", async () => {

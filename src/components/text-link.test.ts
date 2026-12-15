@@ -1,6 +1,8 @@
 import { mount } from "@vue/test-utils"
 import { describe, expect, it } from "vitest"
 
+import { accessibleText } from "@/utils/accessible-text"
+
 import TextLink from "./text-link.vue"
 
 const href = "https://example.com/"
@@ -10,7 +12,7 @@ describe("TextLink", () => {
     const wrapper = mount(TextLink, { props: { href, label: "Example" } })
     const link = wrapper.get("a")
     expect(link.attributes("href")).toBe(href)
-    expect(link.text()).toBe("Example")
+    expect(accessibleText(link.element)).toBe("Example")
   })
 
   it("passes additional attributes to the link", () => {

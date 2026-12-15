@@ -67,21 +67,24 @@ const editColor = (key: keyof Colors, value: string) => {
       <div>
         <IconButton
           icon="undo"
-          :disabled="!themeChanged"
           label="Discard changes"
+          no-glitch
+          :disabled="!themeChanged"
           @click="discardChanges"
         />
         <IconButton
           v-if="themeExists"
           icon="save"
-          :disabled="!themeChanged"
           label="Save theme"
+          no-glitch
+          :disabled="!themeChanged"
           @click="emit('editTheme', { name, image, colors })"
         />
         <IconButton
           v-if="!themeExists"
           icon="plus"
           label="Add theme"
+          no-glitch
           @click="emit('addTheme', { name, image, colors })"
         />
       </div>
