@@ -6,6 +6,7 @@ import MoveButton from "./move-button.vue"
 interface ListAction {
   icon: SvgIconProps["name"]
   label: string
+  disabled?: boolean
   onClick: () => void
 }
 
@@ -46,6 +47,7 @@ const props = withDefaults(
         type="button"
         size="md"
         no-glitch
+        :disabled="action.disabled"
         :icon="action.icon"
         :label="action.label"
         @click="action.onClick()"

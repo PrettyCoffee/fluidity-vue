@@ -7,17 +7,18 @@ import {
   type SvgIconProps,
   VisuallyHidden,
 } from "@/components"
-import { searchEngines } from "@/data/search"
 import { useUserConfigStore } from "@/stores/user-config"
 
 const userConfig = useUserConfigStore()
 
+const engines = computed(() => Object.keys(userConfig.search.engines))
+
 const getNextEngine = (current: string, direction = 1) => {
-  const engines = Object.keys(searchEngines)
-  const currentIndex = engines.indexOf(current)
+  const names = engines.value
+  const currentIndex = names.indexOf(current)
   if (currentIndex === -1) return undefined
-  const newIndex = (currentIndex + engines.length + direction) % engines.length
-  return engines[newIndex]
+  const newIndex = (currentIndex + names.length + direction) % names.length
+  return names[newIndex]
 }
 
 const cycleEngine = (direction: 1 | -1) => {
@@ -36,7 +37,6 @@ const iconName = computed(() => icons[userConfig.search.engine] ?? "search")
 
 <template>
   <button
-    v-if="iconName !== 'search'"
     class="cycle-engine"
     @click="cycleEngine(1)"
     @keydown.arrow-up.prevent="cycleEngine(1)"
@@ -47,7 +47,10 @@ const iconName = computed(() => icons[userConfig.search.engine] ?? "search")
       {{ userConfig.search.engine }}
     </div>
     <GlitchEffect>
-      <SvgIcon :name="iconName" size="2.5rem" />
+      <SvgIcon
+        :name="iconName"
+        :size="iconName === 'search' ? '1.75rem' : '2.5rem'"
+      />
     </GlitchEffect>
   </button>
 </template>

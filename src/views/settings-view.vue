@@ -5,6 +5,7 @@ import { useRouter } from "vue-router"
 import { GlitchEffect, IconButton, Tabs } from "@/components"
 import SettingsAppearance from "@/features/settings-appearance/settings-appearance.vue"
 import SettingsLinks from "@/features/settings-links/settings-links.vue"
+import SettingsSearch from "@/features/settings-search/settings-search.vue"
 import { useUserConfigStore } from "@/stores/user-config"
 
 const router = useRouter()
@@ -67,7 +68,10 @@ onMounted(() => {
           />
         </Tabs.Panel>
         <Tabs.Panel value="search" class="panel">
-          <div class="settings-search" />
+          <SettingsSearch
+            :search="userConfig.search"
+            @update:search="userConfig.setSearch"
+          />
         </Tabs.Panel>
       </div>
     </Tabs.Group>

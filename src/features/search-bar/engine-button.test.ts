@@ -27,11 +27,20 @@ describe("EngineButton", () => {
     expect(wrapper.find("button").text()).toContain("Google")
   })
 
-  it("is hidden for engines without an icon", () => {
-    const { wrapper } = mountComponent(
-      `https://example.com/?q=${searchQueryToken}`,
-    )
-    expect(wrapper.find("button").exists()).toBeFalsy()
+  it("cycles through custom engines with a fallback icon", async () => {
+    const userConfig = useUserConfigStore()
+    userConfig.search = {
+      ...defaultSearch,
+      engine: "Custom",
+      engines: {
+        Custom: `https://example.com/?q=${searchQueryToken}`,
+        Google: searchEngines.Google!,
+      },
+    }
+    const wrapper = mount(EngineButton)
+    expect(wrapper.find("button svg").exists()).toBeTruthy()
+    await wrapper.find("button").trigger("click")
+    expect(userConfig.search.engine).toBe("Google")
   })
 
   it("selects the next engine on click", async () => {

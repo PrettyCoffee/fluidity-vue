@@ -1,6 +1,6 @@
 export const searchQueryToken = "{{query}}"
 
-export const searchEngines = {
+export const searchEngines: Record<string, string> = {
   Brave: `https://search.brave.com/search?q=${searchQueryToken}`,
   DuckDuckGo: `https://noai.duckduckgo.com/?q=${searchQueryToken}`,
   Google: `https://www.google.com/search?q=${searchQueryToken}`,
@@ -9,12 +9,14 @@ export const searchEngines = {
 
 export interface Search {
   engine: string
+  engines: Record<string, string>
   placeholder: string
   forwards: Record<string, string>
 }
 
 export const defaultSearch: Search = {
   engine: "Brave",
+  engines: searchEngines,
   placeholder: "Search the web",
   forwards: {
     deepl: "https://www.deepl.com/en/translator",

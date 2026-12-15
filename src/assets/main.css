@@ -29,6 +29,7 @@ body,
 :root,
 [data-theme-default] {
   --color-text: var(--theme-fg);
+  --color-text-gentle: color-mix(in srgb, var(--theme-fg) 75%, var(--theme-bg));
   --color-text-muted: color-mix(in srgb, var(--theme-fg) 50%, var(--theme-bg));
 
   --color-stroke: var(--theme-fg);
@@ -56,6 +57,7 @@ body,
 
 [data-theme-invert] {
   --color-text: var(--theme-bg);
+  --color-text-gentle: color-mix(in srgb, var(--theme-bg) 75%, var(--theme-fg));
   --color-text-muted: color-mix(in srgb, var(--theme-bg) 50%, var(--theme-fg));
 
   --color-stroke: var(--theme-bg);
