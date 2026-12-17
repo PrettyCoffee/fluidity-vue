@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { InputText, ListItem } from "@/components"
+import { InputText, ListItem, SettingsSection } from "@/components"
 import { searchQueryToken } from "@/data/search"
 
 import AddItem from "./add-item.vue"
-import SettingsSection from "./settings-section.vue"
 
 const defaultEngine = defineModel<string>("defaultEngine", { required: true })
 const engines = defineModel<Record<string, string>>("engines", {
@@ -124,7 +123,7 @@ label.engine-name {
   &:has(:checked)::before {
     background-color: var(--color-accent1);
     outline: 4px solid var(--color-background);
-    outline-offset: -5px;
+    outline-offset: -6px;
     border-color: var(--color-accent1);
   }
 }

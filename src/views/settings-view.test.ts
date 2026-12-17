@@ -55,17 +55,13 @@ describe("SettingsView", () => {
     const { wrapper } = await mountComponent()
     expect(tab(wrapper, "Links").attributes("aria-selected")).toBe("true")
     expect(document.activeElement).toBe(tab(wrapper, "Links").element)
-    expect(
-      wrapper.find("[role=tabpanel] .settings-links").exists(),
-    ).toBeTruthy()
+    expect(wrapper.find("[role=tabpanel] h2").text()).toBe("Link Editor")
   })
 
   it("switches between tabs", async () => {
     const { wrapper } = await mountComponent()
     await tab(wrapper, "Appearance").trigger("click")
-    expect(
-      wrapper.find("[role=tabpanel] .settings-appearance").exists(),
-    ).toBeTruthy()
+    expect(wrapper.find("h2").text()).toBe("Theme Selection")
     await tab(wrapper, "Searchbar").trigger("click")
     expect(
       wrapper.find("[role=tabpanel] .settings-search").exists(),

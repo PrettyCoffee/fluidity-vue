@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { SettingsSection } from "@/components"
 import { type Theme, type ThemeConfig } from "@/data/themes"
 
 import ThemeEditor from "./theme-editor.vue"
@@ -28,35 +29,47 @@ const deleteTheme = (name: string) => {
 </script>
 
 <template>
-  <div class="themes-slider">
-    <ThemePicker
-      :current="themeConfig.current"
-      :themes="themes"
-      @select-theme="selectTheme"
-      @delete-theme="deleteTheme"
-    />
-  </div>
+  <SettingsSection title="Theme Selection" content-bleed>
+    <template v-slot:description>Select and delete your saved themes.</template>
 
-  <div class="settings-appearance">
+    <div class="themes-slider">
+      <ThemePicker
+        :current="themeConfig.current"
+        :themes="themes"
+        @select-theme="selectTheme"
+        @delete-theme="deleteTheme"
+      />
+    </div>
+  </SettingsSection>
+
+  <SettingsSection title="Theme Editor">
+    <template v-slot:description>
+      Edit the currently selected theme. Press the save button to apply your
+      changes. By changing the name, you can create a new theme.
+    </template>
+
     <ThemeEditor
+      :theme-config="themeConfig"
       v-model:themes="themes"
       :current-theme="currentTheme"
       @add-theme="addTheme"
       @edit-theme="editTheme"
     />
-  </div>
+  </SettingsSection>
 </template>
 
 <style scoped>
 .settings-appearance {
+  display: flex;
+  flex-direction: column;
   max-width: 50rem;
   width: 100%;
   margin: auto;
 }
 
 .themes-slider {
-  margin: 0 -0.5rem 3rem -0.5rem;
-  padding: 1rem 0.5rem;
+  margin: 0 -0.5rem;
+  padding: 0 0.5rem 1rem 0.5rem;
   overflow-x: auto;
   overflow-y: hidden;
 }

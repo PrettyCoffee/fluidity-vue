@@ -60,5 +60,6 @@ const add = () => {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
   gap: 0.5rem;
+  margin-bottom: 1rem;
 }
 </style>

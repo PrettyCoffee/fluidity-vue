@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, useTemplateRef } from "vue"
 
-import { TextButton } from "@/components"
+import { TextButton, SettingsSection } from "@/components"
 import { moveItem } from "@/utils/move-item"
 
 import LinkGroupComp from "./link-group.vue"
@@ -40,6 +40,7 @@ const moveGroup = (groupIndex: number, direction: -1 | 1) => {
   const target = groupIndex + direction
   linkGroups.value = moveItem(linkGroups.value, groupIndex, target)
 
+  console.log(root.value)
   const moveButton = selectMoveButton(
     selectGroup(root.value, groupIndex + direction),
     direction === -1 ? "up" : "down",
@@ -49,7 +50,11 @@ const moveGroup = (groupIndex: number, direction: -1 | 1) => {
 </script>
 
 <template>
-  <div ref="root" class="settings-links">
+  <SettingsSection ref="root" title="Link Editor">
+    <template v-slot:description>
+      Add, edit and delete links which are displayed on the startpage.
+    </template>
+
     <LinkGroupComp
       v-for="(group, groupIndex) in linkGroups"
       :key="group.id"
@@ -68,18 +73,10 @@ const moveGroup = (groupIndex: number, direction: -1 | 1) => {
     <TextButton type="button" icon="plus" class="add-group" @click="addGroup">
       Add group
     </TextButton>
-  </div>
+  </SettingsSection>
 </template>
 
 <style scoped>
-.settings-links {
-  display: flex;
-  flex-direction: column;
-  max-width: 50rem;
-  margin-inline: auto;
-  padding: 2rem 0;
-}
-
 .add-group {
   align-self: start;
 }

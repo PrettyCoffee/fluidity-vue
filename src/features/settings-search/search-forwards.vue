@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { ListItem, InputText } from "@/components"
+import { ListItem, InputText, SettingsSection } from "@/components"
 import { searchQueryToken } from "@/data/search"
 
 import AddItem from "./add-item.vue"
-import SettingsSection from "./settings-section.vue"
 
 const forwards = defineModel<Record<string, string>>("forwards", {
   required: true,
