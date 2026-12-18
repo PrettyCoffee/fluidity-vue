@@ -3,6 +3,7 @@ import { SettingsSection } from "@/components"
 import { type Theme, type ThemeConfig } from "@/data/themes"
 
 import ThemeEditor from "./theme-editor.vue"
+import ThemeOptions from "./theme-options.vue"
 import ThemePicker from "./theme-picker.vue"
 
 const themeConfig = defineModel<ThemeConfig>("themeConfig", { required: true })
@@ -55,6 +56,14 @@ const deleteTheme = (name: string) => {
       @add-theme="addTheme"
       @edit-theme="editTheme"
     />
+  </SettingsSection>
+
+  <SettingsSection title="General">
+    <template v-slot:description>
+      Cosmetic settings that are applied globally.
+    </template>
+
+    <ThemeOptions v-model:theme-config="themeConfig" />
   </SettingsSection>
 </template>
 

@@ -50,8 +50,10 @@ export const themes: Theme[] = [
 
 export interface ThemeConfig {
   current: string
+  grain: boolean
 }
 
 export const defaultThemeConfig: ThemeConfig = {
   current: defaultTheme.name,
+  grain: true,
 }

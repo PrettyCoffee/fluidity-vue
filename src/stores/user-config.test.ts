@@ -41,11 +41,12 @@ describe("useUserConfigStore", () => {
   })
 
   it("loads the stored themes", () => {
-    storeValue("theme-config", { current: custom.name })
+    storeValue("theme-config", { ...defaultThemeConfig, current: custom.name })
     storeValue("themes", [custom])
     const store = useUserConfigStore()
     expect(store.themeConfig).toStrictEqual({
       current: custom.name,
+      grain: true,
     })
     expect(store.themes).toStrictEqual([custom])
     expect(store.currentTheme).toStrictEqual(custom)
@@ -57,6 +58,7 @@ describe("useUserConfigStore", () => {
     store.setThemes([custom])
     expect(readValue("theme-config")).toStrictEqual({
       current: custom.name,
+      grain: true,
     })
     expect(readValue("themes")).toStrictEqual([custom])
   })

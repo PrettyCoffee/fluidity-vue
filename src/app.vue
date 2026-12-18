@@ -2,6 +2,7 @@
 import { watchEffect } from "vue"
 import { RouterView } from "vue-router"
 
+import { GrainFilter } from "./components"
 import { useUserConfigStore } from "./stores/user-config"
 
 const userConfig = useUserConfigStore()
@@ -21,6 +22,7 @@ watchEffect(() => {
       <component :is="Component" :key="route.path" class="route" />
     </Transition>
   </RouterView>
+  <GrainFilter v-if="userConfig.themeConfig.grain" />
 </template>
 
 <style scoped>
