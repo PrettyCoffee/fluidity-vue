@@ -1,5 +1,5 @@
 import { createPinia, setActivePinia } from "pinia"
-import { beforeEach, describe, expect, it } from "vitest"
+import { vi, afterEach, beforeEach, describe, expect, it } from "vitest"
 
 import { defaultSearch } from "@/data/search"
 import {
@@ -34,6 +34,10 @@ describe("useUserConfigStore", () => {
     setActivePinia(createPinia())
   })
 
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
   it("uses the default themes without stored data", () => {
     const store = useUserConfigStore()
     expect(store.themeConfig).toStrictEqual(defaultThemeConfig)
@@ -45,10 +49,18 @@ describe("useUserConfigStore", () => {
     storeValue("themes", [custom])
     const store = useUserConfigStore()
     expect(store.themeConfig).toStrictEqual({
+      ...defaultThemeConfig,
       current: custom.name,
-      grain: true,
     })
     expect(store.themes).toStrictEqual([custom])
+    expect(store.currentTheme).toStrictEqual(custom)
+  })
+
+  it("picks a random theme on load if enabled", () => {
+    storeValue("theme-config", { ...defaultThemeConfig, random: true })
+    storeValue("themes", [defaultTheme, custom])
+    vi.spyOn(Math, "random").mockReturnValue(0.9)
+    const store = useUserConfigStore()
     expect(store.currentTheme).toStrictEqual(custom)
   })
 
@@ -57,8 +69,8 @@ describe("useUserConfigStore", () => {
     store.setThemeConfig({ current: custom.name })
     store.setThemes([custom])
     expect(readValue("theme-config")).toStrictEqual({
+      ...defaultThemeConfig,
       current: custom.name,
-      grain: true,
     })
     expect(readValue("themes")).toStrictEqual([custom])
   })

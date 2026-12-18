@@ -12,6 +12,11 @@ const update = (patch: Partial<ThemeConfig>) => {
 <template>
   <div class="toggles">
     <InputSwitch
+      label="Random theme on page load"
+      :model-value="themeConfig.random"
+      @update:model-value="random => update({ random })"
+    />
+    <InputSwitch
       label="Animated grain filter"
       :model-value="themeConfig.grain"
       @update:model-value="grain => update({ grain })"

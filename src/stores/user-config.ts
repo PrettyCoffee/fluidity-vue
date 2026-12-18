@@ -18,13 +18,21 @@ const storage = {
   links: new LocalStorage("links", defaultLinks),
 }
 
+const selectRandomTheme = (themes: Theme[]) =>
+  themes[Math.floor(Math.random() * themes.length)]?.name ?? ""
+
 export const useUserConfigStore = defineStore("user-config", {
-  state: () => ({
-    themeConfig: storage.themeConfig.get(),
-    themes: storage.themes.get(),
-    search: storage.search.get(),
-    links: storage.links.get(),
-  }),
+  state: () => {
+    const themeConfig = storage.themeConfig.get()
+    const themes = storage.themes.get()
+    if (themeConfig.random) themeConfig.current = selectRandomTheme(themes)
+    return {
+      themeConfig,
+      themes,
+      search: storage.search.get(),
+      links: storage.links.get(),
+    }
+  },
 
   getters: {
     currentTheme: ({ themes, themeConfig }) =>
