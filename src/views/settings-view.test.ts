@@ -48,14 +48,14 @@ describe("SettingsView", () => {
     expect(wrapper.find("h1").text()).toBe("Settings")
     expect(
       wrapper.findAll("[role=tab]").map(t => accessibleText(t.element)),
-    ).toStrictEqual(["Links", "Appearance", "Searchbar"])
+    ).toStrictEqual(["Bookmarks", "Appearance", "Searchbar"])
   })
 
-  it("opens the links tab and focuses it", async () => {
+  it("opens the bookmarks tab and focuses it", async () => {
     const { wrapper } = await mountComponent()
-    expect(tab(wrapper, "Links").attributes("aria-selected")).toBe("true")
-    expect(document.activeElement).toBe(tab(wrapper, "Links").element)
-    expect(wrapper.find("[role=tabpanel] h2").text()).toBe("Link Editor")
+    expect(tab(wrapper, "Bookmarks").attributes("aria-selected")).toBe("true")
+    expect(document.activeElement).toBe(tab(wrapper, "Bookmarks").element)
+    expect(wrapper.find("[role=tabpanel] h2").text()).toBe("Bookmark Editor")
   })
 
   it("switches between tabs", async () => {

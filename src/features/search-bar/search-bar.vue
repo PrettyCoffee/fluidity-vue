@@ -11,7 +11,7 @@ import { insertPattern } from "./insert-pattern"
 import SearchSuggestions from "./search-suggestions.vue"
 import { useSuggestionNavigation } from "./use-suggestion-navigation"
 import { useSuggestions, type Suggestion } from "./use-suggestions"
-import type { LinkGroup } from "@/data/links.ts"
+import type { BookmarkGroup } from "@/data/bookmarks.ts"
 
 const userConfig = useUserConfigStore()
 const searchHistory = useSearchHistoryStore()
@@ -26,10 +26,10 @@ const getEngineUrl = (query: string, engine: string) => {
   return engineLink.replace(searchQueryToken, query)
 }
 
-const getBookmarkUrl = (query: string, linkGroups: LinkGroup[]) => {
+const getBookmarkUrl = (query: string, groups: BookmarkGroup[]) => {
   const bookmarks = Object.fromEntries(
-    linkGroups.flatMap(({ links }) =>
-      links.map(({ label, value }) => [label, value]),
+    groups.flatMap(({ items }) =>
+      items.map(({ label, value }) => [label, value]),
     ),
   )
   return bookmarks[query]
@@ -61,10 +61,9 @@ const search = (value: string) => {
     return
   }
   const { engine, forwards } = userConfig.search
-  const linkGroups = userConfig.links
   const queryUrl =
     getForwardingUrl(value, forwards) ??
-    getBookmarkUrl(value, linkGroups) ??
+    getBookmarkUrl(value, userConfig.bookmarks) ??
     getEngineUrl(value, engine)
   window.location.href = encodeURI(queryUrl)
 }

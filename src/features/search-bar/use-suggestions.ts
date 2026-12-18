@@ -5,7 +5,7 @@ import { useSearchHistoryStore } from "@/stores/search-history"
 import { useUserConfigStore } from "@/stores/user-config"
 
 import { insertPattern } from "./insert-pattern"
-import type { LinkGroup } from "@/data/links"
+import type { BookmarkGroup } from "@/data/bookmarks"
 
 const MATCH_LIMIT = 5
 
@@ -26,14 +26,14 @@ const getHistoryMatches = (query: string, history: string[]) =>
     .map<Suggestion>(entry => ({ label: entry, value: entry }))
     .slice(0, MATCH_LIMIT)
 
-const getLinkSuggestions = (query: string, links: LinkGroup[]) =>
-  links
+const getBookmarkSuggestions = (query: string, groups: BookmarkGroup[]) =>
+  groups
     .flatMap(group =>
-      group.links
-        .filter(link => isMatching(query, link.label, link.value))
-        .map<Suggestion>(link => ({
-          label: link.label,
-          value: link.label,
+      group.items
+        .filter(bookmark => isMatching(query, bookmark.label, bookmark.value))
+        .map<Suggestion>(bookmark => ({
+          label: bookmark.label,
+          value: bookmark.label,
         })),
     )
     .slice(0, MATCH_LIMIT)
@@ -68,8 +68,8 @@ export const useSuggestions = (query: Ref<string>) => {
       items: getHistoryMatches(query.value, searchHistory.entries),
     },
     {
-      title: "Links",
-      items: getLinkSuggestions(query.value, userConfig.links),
+      title: "Bookmarks",
+      items: getBookmarkSuggestions(query.value, userConfig.bookmarks),
     },
     {
       title: "Forwards",

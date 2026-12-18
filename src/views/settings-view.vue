@@ -4,7 +4,7 @@ import { useRouter } from "vue-router"
 
 import { GlitchEffect, IconButton, Tabs } from "@/components"
 import SettingsAppearance from "@/features/settings-appearance/settings-appearance.vue"
-import SettingsLinks from "@/features/settings-links/settings-links.vue"
+import SettingsBookmarks from "@/features/settings-bookmarks/settings-bookmarks.vue"
 import SettingsSearch from "@/features/settings-search/settings-search.vue"
 import { useUserConfigStore } from "@/stores/user-config"
 
@@ -12,7 +12,7 @@ const router = useRouter()
 const userConfig = useUserConfigStore()
 
 const tabs = [
-  { value: "links", label: "Links" },
+  { value: "bookmarks", label: "Bookmarks" },
   { value: "appearance", label: "Appearance" },
   { value: "search", label: "Searchbar" },
 ]
@@ -29,7 +29,7 @@ onMounted(() => {
 
 <template>
   <div ref="root" class="settings-layout" @keydown.esc="close">
-    <Tabs.Group class="window" initial-value="links">
+    <Tabs.Group class="window" initial-value="bookmarks">
       <header class="top-bar" data-theme-invert>
         <div class="flex-grow">
           <h1>Settings</h1>
@@ -52,10 +52,10 @@ onMounted(() => {
       </header>
 
       <div class="content">
-        <Tabs.Panel value="links" class="panel">
-          <SettingsLinks
-            :linkGroups="userConfig.links"
-            @update:linkGroups="userConfig.setLinks"
+        <Tabs.Panel value="bookmarks" class="panel">
+          <SettingsBookmarks
+            :bookmarkGroups="userConfig.bookmarks"
+            @update:bookmarkGroups="userConfig.setBookmarks"
           />
         </Tabs.Panel>
         <Tabs.Panel value="appearance" class="panel">

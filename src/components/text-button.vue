@@ -31,12 +31,15 @@ defineSlots<{
 
   display: flex;
   align-items: center;
-  gap: 0.5rem;
 
   border-radius: 0.5rem;
   font-weight: 600;
   white-space: nowrap;
   color: var(--color-text);
+
+  :deep(svg) {
+    margin-right: 0.5rem;
+  }
 
   &:disabled {
     cursor: not-allowed;

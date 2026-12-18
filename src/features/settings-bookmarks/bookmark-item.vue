@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { InputText, ListItem } from "@/components"
 
-interface LinkItemProps {
+interface BookmarkItemProps {
   moveUpDisabled?: boolean
   moveDownDisabled?: boolean
 }
-const props = defineProps<LinkItemProps>()
+const props = defineProps<BookmarkItemProps>()
 const emit = defineEmits<{
   move: [direction: 1 | -1]
   delete: []
@@ -18,24 +18,24 @@ const url = defineModel<string>("url")
 <template>
   <ListItem
     :move="{
-      subject: `link '${label}'`,
+      subject: `bookmark '${label}'`,
       upDisabled: props.moveUpDisabled,
       downDisabled: props.moveDownDisabled,
       handler: direction => emit('move', direction),
     }"
     :actions="[
       {
-        label: `Delete link ${label}`,
+        label: `Delete bookmark ${label}`,
         icon: 'trash',
         onClick: () => emit('delete'),
       },
     ]"
   >
-    <InputText style="flex: 1" placeholder="Link Label" v-model="label" />
+    <InputText style="flex: 1" placeholder="Bookmark Label" v-model="label" />
     <InputText
       style="flex: 2"
       type="url"
-      placeholder="Link URL"
+      placeholder="Bookmark URL"
       v-model="url"
     />
   </ListItem>

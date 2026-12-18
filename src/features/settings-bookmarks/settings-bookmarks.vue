@@ -4,41 +4,45 @@ import { onMounted, ref, useTemplateRef } from "vue"
 import { TextButton, SettingsSection } from "@/components"
 import { moveItem } from "@/utils/move-item"
 
-import LinkGroupComp from "./link-group.vue"
-import { focus, selectGroup, selectMoveButton } from "./link-selectors.ts"
-import type { LinkGroup } from "@/data/links"
+import BookmarkGroupComp from "./bookmark-group.vue"
+import { focus, selectGroup, selectMoveButton } from "./bookmark-selectors.ts"
+import type { BookmarkGroup } from "@/data/bookmarks"
 
-const linkGroups = defineModel<LinkGroup[]>("linkGroups", { required: true })
+const bookmarkGroups = defineModel<BookmarkGroup[]>("bookmarkGroups", {
+  required: true,
+})
 
 const root = useTemplateRef<HTMLElement>("root")
 
 const didMount = ref(false)
 onMounted(() => (didMount.value = true))
 
-const updateGroup = (groupIndex: number, patch: Partial<LinkGroup>) => {
-  linkGroups.value = linkGroups.value.map((group, index) =>
+const updateGroup = (groupIndex: number, patch: Partial<BookmarkGroup>) => {
+  bookmarkGroups.value = bookmarkGroups.value.map((group, index) =>
     index === groupIndex ? { ...group, ...patch } : group,
   )
 }
 
 const addGroup = () => {
-  linkGroups.value = [
-    ...linkGroups.value,
+  bookmarkGroups.value = [
+    ...bookmarkGroups.value,
     {
       id: crypto.randomUUID(),
       title: "Group Name",
-      links: [{ label: "Some Link", value: "https://example.com" }],
+      items: [{ label: "Some Bookmark", value: "https://example.com" }],
     },
   ]
 }
 
 const deleteGroup = (groupIndex: number) => {
-  linkGroups.value = linkGroups.value.filter((_, index) => index !== groupIndex)
+  bookmarkGroups.value = bookmarkGroups.value.filter(
+    (_, index) => index !== groupIndex,
+  )
 }
 
 const moveGroup = (groupIndex: number, direction: -1 | 1) => {
   const target = groupIndex + direction
-  linkGroups.value = moveItem(linkGroups.value, groupIndex, target)
+  bookmarkGroups.value = moveItem(bookmarkGroups.value, groupIndex, target)
 
   console.log(root.value)
   const moveButton = selectMoveButton(
@@ -50,21 +54,21 @@ const moveGroup = (groupIndex: number, direction: -1 | 1) => {
 </script>
 
 <template>
-  <SettingsSection ref="root" title="Link Editor">
+  <SettingsSection ref="root" title="Bookmark Editor">
     <template v-slot:description>
-      Organize your links shown on the startpage in groups.
+      Organize your bookmarks shown on the startpage in groups.
     </template>
 
-    <LinkGroupComp
-      v-for="(group, groupIndex) in linkGroups"
+    <BookmarkGroupComp
+      v-for="(group, groupIndex) in bookmarkGroups"
       :key="group.id"
       :id="group.id"
       :title="group.title"
-      :links="group.links"
+      :items="group.items"
       :move-up-disabled="groupIndex === 0"
-      :move-down-disabled="groupIndex === linkGroups.length - 1"
+      :move-down-disabled="groupIndex === bookmarkGroups.length - 1"
       :initial-editing="didMount"
-      @update:links="links => updateGroup(groupIndex, { links })"
+      @update:items="items => updateGroup(groupIndex, { items })"
       @update:title="title => updateGroup(groupIndex, { title })"
       @move="direction => moveGroup(groupIndex, direction)"
       @delete="deleteGroup(groupIndex)"

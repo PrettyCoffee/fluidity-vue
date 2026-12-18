@@ -27,7 +27,7 @@ defineProps<{
       <img alt="" :src="theme.image" />
       <div class="tube-group">
         <div class="tube open" />
-        <div class="links">
+        <div class="bookmarks">
           <span />
           <span />
           <span />
@@ -94,7 +94,7 @@ img {
   }
 }
 
-.links {
+.bookmarks {
   flex: 1;
   display: flex;
   flex-direction: column;

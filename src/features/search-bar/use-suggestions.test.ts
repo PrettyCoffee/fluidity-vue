@@ -20,11 +20,11 @@ describe("useSuggestions", () => {
     localStorage.clear()
     setActivePinia(createPinia())
     const userConfig = useUserConfigStore()
-    userConfig.links = [
+    userConfig.bookmarks = [
       {
         id: "1",
         title: "Dev",
-        links: [
+        items: [
           { label: "Vue docs", value: "https://vuejs.org/" },
           { label: "Pinia", value: "https://pinia.vuejs.org/" },
           { label: "Reddit", value: "https://reddit.com/" },
@@ -40,11 +40,11 @@ describe("useSuggestions", () => {
     }
   })
 
-  it("returns history, links and forwards columns", () => {
+  it("returns history, bookmarks and forwards columns", () => {
     const { columns } = setup("nothing matches this")
     expect(columns.value).toStrictEqual([
       { title: "History", items: [] },
-      { title: "Links", items: [] },
+      { title: "Bookmarks", items: [] },
       { title: "Forwards", items: [] },
     ])
   })
@@ -71,8 +71,8 @@ describe("useSuggestions", () => {
     ])
   })
 
-  it("matches links by label or url and uses the label as value", () => {
-    expect(setup("vuejs.org").items("Links")).toStrictEqual([
+  it("matches bookmarks by label or url and uses the label as value", () => {
+    expect(setup("vuejs.org").items("Bookmarks")).toStrictEqual([
       { label: "Vue docs", value: "Vue docs" },
       { label: "Pinia", value: "Pinia" },
     ])

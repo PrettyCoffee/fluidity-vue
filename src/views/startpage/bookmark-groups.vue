@@ -3,13 +3,13 @@ import { Accordion, TextLink } from "@/components"
 import { useUserConfigStore } from "@/stores/user-config"
 
 const store = useUserConfigStore()
-const first = store.links[0]?.title
+const first = store.bookmarks[0]?.title
 </script>
 
 <template>
   <Accordion.Group class="group" :initialValue="first">
     <Accordion.Item
-      v-for="group in store.links"
+      v-for="group in store.bookmarks"
       :key="group.title"
       :value="group.title"
       class="item"
@@ -17,8 +17,8 @@ const first = store.links[0]?.title
       <Accordion.Header class="header">{{ group.title }}</Accordion.Header>
       <Accordion.Panel class="panel">
         <ul class="list">
-          <li v-for="link in group.links" :key="link.value">
-            <TextLink :href="link.value" :label="link.label" />
+          <li v-for="bookmark in group.items" :key="bookmark.value">
+            <TextLink :href="bookmark.value" :label="bookmark.label" />
           </li>
         </ul>
       </Accordion.Panel>
@@ -75,7 +75,7 @@ const first = store.links[0]?.title
   rotate: 180deg;
 
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.3em;
 
   cursor: pointer;

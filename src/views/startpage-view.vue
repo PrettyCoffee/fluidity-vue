@@ -4,7 +4,7 @@ import { RouterLink } from "vue-router"
 import { IconButton } from "@/components"
 import SearchBar from "@/features/search-bar/search-bar.vue"
 
-import LinkGroups from "./startpage/link-groups.vue"
+import BookmarkGroups from "./startpage/bookmark-groups.vue"
 import MainImage from "./startpage/main-image.vue"
 </script>
 
@@ -21,7 +21,7 @@ import MainImage from "./startpage/main-image.vue"
 
     <div class="main-layout">
       <MainImage />
-      <LinkGroups />
+      <BookmarkGroups />
     </div>
 
     <div class="search-layout">

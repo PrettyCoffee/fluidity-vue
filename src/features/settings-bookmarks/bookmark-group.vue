@@ -4,49 +4,49 @@ import { useTemplateRef } from "vue"
 import { IconButton, InputText, MoveButton } from "@/components"
 import { moveItem } from "@/utils/move-item"
 
-import LinkItemComp from "./link-item.vue"
-import { selectItem, selectMoveButton, focus } from "./link-selectors.ts"
-import type { LinkGroup, LinkItem } from "@/data/links"
+import BookmarkItemComp from "./bookmark-item.vue"
+import { selectItem, selectMoveButton, focus } from "./bookmark-selectors.ts"
+import type { BookmarkGroup, BookmarkItem } from "@/data/bookmarks"
 
-interface LinkGroupProps extends LinkGroup {
+interface BookmarkGroupProps extends BookmarkGroup {
   moveUpDisabled?: boolean
   moveDownDisabled?: boolean
   initialEditing?: boolean
 }
-const props = defineProps<LinkGroupProps>()
+const props = defineProps<BookmarkGroupProps>()
 const emit = defineEmits<{
   move: [direction: -1 | 1]
   delete: []
 }>()
 
 const title = defineModel<string>("title", { required: true })
-const links = defineModel<LinkItem[]>("links", { required: true })
+const items = defineModel<BookmarkItem[]>("items", { required: true })
 
 const root = useTemplateRef<HTMLElement>("root")
 
-const updateLinks = (get: (links: LinkItem[]) => LinkItem[]) =>
-  (links.value = get(props.links))
+const updateBookmarks = (get: (items: BookmarkItem[]) => BookmarkItem[]) =>
+  (items.value = get(props.items))
 
-const updateLink = (linkIndex: number, patch: Partial<LinkItem>) =>
-  updateLinks(list =>
-    list.map((link, index) =>
-      index === linkIndex ? { ...link, ...patch } : link,
+const updateBookmark = (bookmarkIndex: number, patch: Partial<BookmarkItem>) =>
+  updateBookmarks(list =>
+    list.map((bookmark, index) =>
+      index === bookmarkIndex ? { ...bookmark, ...patch } : bookmark,
     ),
   )
 
-const addLink = () => {
-  updateLinks(list => [...list, { label: "", value: "" }])
+const addBookmark = () => {
+  updateBookmarks(list => [...list, { label: "", value: "" }])
 }
 
-const deleteLink = (linkIndex: number) =>
-  updateLinks(list => list.filter((_, index) => index !== linkIndex))
+const deleteBookmark = (bookmarkIndex: number) =>
+  updateBookmarks(list => list.filter((_, index) => index !== bookmarkIndex))
 
-const moveLink = (linkIndex: number, direction: 1 | -1) => {
-  const target = linkIndex + direction
-  updateLinks(list => moveItem(list, linkIndex, target))
+const moveBookmark = (bookmarkIndex: number, direction: 1 | -1) => {
+  const target = bookmarkIndex + direction
+  updateBookmarks(list => moveItem(list, bookmarkIndex, target))
 
   const moveButton = selectMoveButton(
-    selectItem(root.value, linkIndex + direction),
+    selectItem(root.value, bookmarkIndex + direction),
     direction === -1 ? "up" : "down",
   )
   void focus(moveButton)
@@ -57,7 +57,7 @@ const moveLink = (linkIndex: number, direction: 1 | -1) => {
   <section ref="root" class="group">
     <div class="group-header">
       <MoveButton
-        :subject="`link group ${props.title}`"
+        :subject="`bookmark group ${props.title}`"
         :up-disabled="props.moveUpDisabled"
         :down-disabled="props.moveDownDisabled"
         @move-up="emit('move', -1)"
@@ -73,8 +73,8 @@ const moveLink = (linkIndex: number, direction: 1 | -1) => {
       <IconButton
         icon="plus"
         no-glitch
-        :label="`Add link to group '${props.title}'`"
-        @click="addLink()"
+        :label="`Add bookmark to group '${props.title}'`"
+        @click="addBookmark()"
       />
       <IconButton
         icon="trash"
@@ -84,18 +84,18 @@ const moveLink = (linkIndex: number, direction: 1 | -1) => {
       />
     </div>
 
-    <ul class="links">
-      <LinkItemComp
-        v-for="(link, linkIndex) in props.links"
-        :key="linkIndex"
-        v-model:label="link.label"
-        v-model:url="link.value"
-        :move-up-disabled="linkIndex === 0"
-        :move-down-disabled="linkIndex === props.links.length - 1"
-        @update:label="label => updateLink(linkIndex, { label })"
-        @update:url="value => updateLink(linkIndex, { value })"
-        @move="direction => moveLink(linkIndex, direction)"
-        @delete="deleteLink(linkIndex)"
+    <ul class="bookmarks">
+      <BookmarkItemComp
+        v-for="(bookmark, bookmarkIndex) in props.items"
+        :key="bookmarkIndex"
+        v-model:label="bookmark.label"
+        v-model:url="bookmark.value"
+        :move-up-disabled="bookmarkIndex === 0"
+        :move-down-disabled="bookmarkIndex === props.items.length - 1"
+        @update:label="label => updateBookmark(bookmarkIndex, { label })"
+        @update:url="value => updateBookmark(bookmarkIndex, { value })"
+        @move="direction => moveBookmark(bookmarkIndex, direction)"
+        @delete="deleteBookmark(bookmarkIndex)"
       />
     </ul>
   </section>
@@ -145,7 +145,7 @@ section:not(:hover, :focus-within) .static-group-action {
   font-weight: 700;
 }
 
-.links {
+.bookmarks {
   display: flex;
   flex-direction: column;
   padding-left: 0.5rem;

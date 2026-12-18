@@ -31,7 +31,7 @@ const props = withDefaults(
   <component :is="props.as" class="list-item-row">
     <MoveButton
       v-if="props.move"
-      :subject="`link '${props.move.subject}'`"
+      :subject="props.move.subject"
       :up-disabled="props.move.upDisabled"
       :down-disabled="props.move.downDisabled"
       @move-up="props.move.handler(-1)"

@@ -11,11 +11,11 @@ import SearchBar from "./search-bar.vue"
 const mountComponent = (search: Partial<typeof defaultSearch> = {}) => {
   const userConfig = useUserConfigStore()
   userConfig.search = { ...defaultSearch, ...search }
-  userConfig.links = [
+  userConfig.bookmarks = [
     {
       id: "1",
       title: "Dev",
-      links: [{ label: "Vue docs", value: "https://vuejs.org/" }],
+      items: [{ label: "Vue docs", value: "https://vuejs.org/" }],
     },
   ]
   const wrapper = mount(SearchBar, { attachTo: document.body })
@@ -217,11 +217,11 @@ describe("SearchBar", () => {
       )
     })
 
-    it("suggests matching history, links and forwards", async () => {
+    it("suggests matching history, bookmarks and forwards", async () => {
       const wrapper = await typed("vue", { forwards })
       expect(groupTitles(wrapper)).toStrictEqual([
         "History",
-        "Links",
+        "Bookmarks",
         "Forwards",
       ])
       expect(options(wrapper)).toStrictEqual([
@@ -236,7 +236,7 @@ describe("SearchBar", () => {
       const wrapper = await typed("nothing matches this")
       expect(groupTitles(wrapper)).toStrictEqual([
         "History",
-        "Links",
+        "Bookmarks",
         "Forwards",
       ])
       expect(wrapper.find("[role=option]").exists()).toBeFalsy()
@@ -308,7 +308,7 @@ describe("SearchBar", () => {
       expect(location.href).toBe("https://vuex.vuejs.org/")
     })
 
-    it("opens a selected link directly", async () => {
+    it("opens a selected bookmark directly", async () => {
       const wrapper = await typed("vue", { engine: "Google", forwards })
       await option(wrapper, "Vue docs").trigger("click")
       await wrapper.find("form").trigger("submit")

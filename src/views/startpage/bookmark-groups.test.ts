@@ -5,14 +5,14 @@ import { beforeEach, describe, expect, it } from "vitest"
 import { useUserConfigStore } from "@/stores/user-config"
 import { accessibleText } from "@/utils/accessible-text"
 
-import LinkGroups from "./link-groups.vue"
-import type { LinkGroup } from "@/data/links"
+import BookmarkGroups from "./bookmark-groups.vue"
+import type { BookmarkGroup } from "@/data/bookmarks"
 
-const groups: LinkGroup[] = [
+const groups: BookmarkGroup[] = [
   {
     id: "1",
     title: "Dev",
-    links: [
+    items: [
       { label: "GitHub", value: "https://github.com/" },
       { label: "MDN", value: "https://developer.mozilla.org/" },
     ],
@@ -20,37 +20,40 @@ const groups: LinkGroup[] = [
   {
     id: "2",
     title: "News",
-    links: [{ label: "Hacker News", value: "https://news.ycombinator.com/" }],
+    items: [{ label: "Hacker News", value: "https://news.ycombinator.com/" }],
   },
 ]
 
-describe("LinkGroups", () => {
+describe("BookmarkGroups", () => {
   beforeEach(() => {
     localStorage.clear()
     setActivePinia(createPinia())
-    useUserConfigStore().links = groups
+    useUserConfigStore().bookmarks = groups
   })
 
   it("renders a header for every group", () => {
-    const wrapper = mount(LinkGroups)
+    const wrapper = mount(BookmarkGroups)
     expect(
       wrapper.findAll("button").map(header => header.text()),
     ).toStrictEqual(["Dev", "News"])
   })
 
-  it("renders the links of every group in its panel", () => {
-    const wrapper = mount(LinkGroups)
+  it("renders the bookmarks of every group in its panel", () => {
+    const wrapper = mount(BookmarkGroups)
     const panels = wrapper.findAll("[role=region]")
-    const linksOf = (index: number) =>
+    const bookmarksOf = (index: number) =>
       panels[index]
         ?.findAll("a")
-        .map(link => [accessibleText(link.element), link.attributes("href")])
+        .map(bookmark => [
+          accessibleText(bookmark.element),
+          bookmark.attributes("href"),
+        ])
 
-    expect(linksOf(0)).toStrictEqual([
+    expect(bookmarksOf(0)).toStrictEqual([
       ["GitHub", "https://github.com/"],
       ["MDN", "https://developer.mozilla.org/"],
     ])
-    expect(linksOf(1)).toStrictEqual([
+    expect(bookmarksOf(1)).toStrictEqual([
       ["Hacker News", "https://news.ycombinator.com/"],
     ])
   })

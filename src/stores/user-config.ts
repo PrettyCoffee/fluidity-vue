@@ -1,6 +1,6 @@
 import { defineStore } from "pinia"
 
-import { defaultLinks, type LinkGroup } from "@/data/links"
+import { defaultBookmarks, type BookmarkGroup } from "@/data/bookmarks"
 import { defaultSearch, type Search } from "@/data/search"
 import {
   themes,
@@ -15,7 +15,7 @@ const storage = {
   themeConfig: new LocalStorage("theme-config", defaultThemeConfig),
   themes: new LocalStorage("themes", themes),
   search: new LocalStorage("search", defaultSearch),
-  links: new LocalStorage("links", defaultLinks),
+  bookmarks: new LocalStorage("bookmarks", defaultBookmarks),
 }
 
 const selectRandomTheme = (themes: Theme[]) =>
@@ -30,7 +30,7 @@ export const useUserConfigStore = defineStore("user-config", {
       themeConfig,
       themes,
       search: storage.search.get(),
-      links: storage.links.get(),
+      bookmarks: storage.bookmarks.get(),
     }
   },
 
@@ -54,9 +54,9 @@ export const useUserConfigStore = defineStore("user-config", {
       this.search = { ...this.search, ...search }
       storage.search.set(this.search)
     },
-    setLinks(linkGroups: LinkGroup[]) {
-      this.links = linkGroups
-      storage.links.set(this.links)
+    setBookmarks(groups: BookmarkGroup[]) {
+      this.bookmarks = groups
+      storage.bookmarks.set(this.bookmarks)
     },
   },
 })

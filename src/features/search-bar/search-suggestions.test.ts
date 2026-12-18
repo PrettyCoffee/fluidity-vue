@@ -12,7 +12,7 @@ import type { SuggestionPosition } from "./use-suggestion-navigation"
 const columns: SearchSuggestionsColumn[] = [
   { title: "History", items: [{ label: "vue", value: "vue" }] },
   {
-    title: "Links",
+    title: "Bookmarks",
     items: [
       { label: "Vue docs", value: "https://vuejs.org/" },
       { label: "Vuex", value: "https://vuex.vuejs.org/" },
@@ -37,7 +37,7 @@ describe("SearchSuggestions", () => {
       .map(group =>
         wrapper.find(`#${group.attributes("aria-labelledby")}`).text(),
       )
-    expect(titles).toStrictEqual(["History", "Links"])
+    expect(titles).toStrictEqual(["History", "Bookmarks"])
   })
 
   it("renders an option for every item", () => {
@@ -51,9 +51,9 @@ describe("SearchSuggestions", () => {
     const wrapper = mountComponent(undefined, {
       columns: [{ title: "History", items: [] }, ...columns.slice(1)],
     })
-    const [history, links] = wrapper.findAll("[role=group]")
+    const [history, bookmarks] = wrapper.findAll("[role=group]")
     expect(history?.find(".no-matches").text()).toBe("No matches")
-    expect(links?.find(".no-matches").exists()).toBeFalsy()
+    expect(bookmarks?.find(".no-matches").exists()).toBeFalsy()
   })
 
   it("mutes the query token in option labels", () => {

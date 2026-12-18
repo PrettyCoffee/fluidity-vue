@@ -1,19 +1,19 @@
-export interface LinkItem {
+export interface BookmarkItem {
   label: string
   value: string
 }
 
-export interface LinkGroup {
+export interface BookmarkGroup {
   id: string
   title: string
-  links: LinkItem[]
+  items: BookmarkItem[]
 }
 
-export const defaultLinks: LinkGroup[] = [
+export const defaultBookmarks: BookmarkGroup[] = [
   {
     id: crypto.randomUUID(),
     title: "Reddit",
-    links: [
+    items: [
       {
         label: "r/startpages",
         value: "https://www.reddit.com/r/startpages/",
@@ -31,7 +31,7 @@ export const defaultLinks: LinkGroup[] = [
   {
     id: crypto.randomUUID(),
     title: "Design",
-    links: [
+    items: [
       {
         label: "PixlrX",
         value: "https://pixlr.com/x/",
@@ -49,7 +49,7 @@ export const defaultLinks: LinkGroup[] = [
   {
     id: crypto.randomUUID(),
     title: "Music",
-    links: [
+    items: [
       {
         label: "i wanna be a cowboy",
         value: "https://www.youtube.com/watch?v=8zWz92f_HGs",
