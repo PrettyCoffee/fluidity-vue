@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { InputText, ListItem, SettingsSection } from "@/components"
-import { searchQueryToken } from "@/data/search"
+import { InputText, ListItem } from "@/components"
 
 import AddItem from "./add-item.vue"
 
@@ -28,56 +27,46 @@ const deleteEngine = (name: string) => {
 </script>
 
 <template>
-  <SettingsSection title="Search engines">
-    <template v-slot:description>
-      Select a search engine to be used as the default, and edit the list for
-      available engines. Use <code>{{ searchQueryToken }}</code> in the url to
-      define where the search query is inserted.
-    </template>
+  <AddItem
+    v-model:entries="engines"
+    subject="engine"
+    name-placeholder="Engine name"
+    url-placeholder="Engine URL"
+    require-query-token
+  />
 
-    <template v-slot:default>
-      <AddItem
-        v-model:entries="engines"
-        subject="engine"
-        name-placeholder="Engine name"
-        url-placeholder="Engine URL"
-        require-query-token
+  <ul class="engine-list">
+    <ListItem
+      v-for="(url, name) in engines"
+      class="engine-item"
+      :key="name"
+      :actions="[
+        {
+          icon: 'trash',
+          label: `Delete engine ${name}`,
+          disabled: name === defaultEngine,
+          onClick: () => deleteEngine(name),
+        },
+      ]"
+    >
+      <label class="engine-name">
+        <input
+          type="radio"
+          name="default-engine"
+          :value="name"
+          :checked="name === defaultEngine"
+          @change="selectDefaultEngine"
+        />
+        {{ name }}</label
+      >
+
+      <InputText
+        class="engine-url"
+        :model-value="url"
+        @update:model-value="updateEngineUrl(name, $event)"
       />
-
-      <ul class="engine-list">
-        <ListItem
-          v-for="(url, name) in engines"
-          class="engine-item"
-          :key="name"
-          :actions="[
-            {
-              icon: 'trash',
-              label: `Delete engine ${name}`,
-              disabled: name === defaultEngine,
-              onClick: () => deleteEngine(name),
-            },
-          ]"
-        >
-          <label class="engine-name">
-            <input
-              type="radio"
-              name="default-engine"
-              :value="name"
-              :checked="name === defaultEngine"
-              @change="selectDefaultEngine"
-            />
-            {{ name }}</label
-          >
-
-          <InputText
-            class="engine-url"
-            :model-value="url"
-            @update:model-value="updateEngineUrl(name, $event)"
-          />
-        </ListItem>
-      </ul>
-    </template>
-  </SettingsSection>
+    </ListItem>
+  </ul>
 </template>
 
 <style scoped>

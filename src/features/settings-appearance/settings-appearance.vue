@@ -31,7 +31,9 @@ const deleteTheme = (name: string) => {
 
 <template>
   <SettingsSection title="Theme Selection" content-bleed>
-    <template v-slot:description>Select and delete your saved themes.</template>
+    <template v-slot:description>
+      Pick the active theme or delete ones you no longer need.
+    </template>
 
     <div class="themes-slider">
       <ThemePicker
@@ -45,8 +47,8 @@ const deleteTheme = (name: string) => {
 
   <SettingsSection title="Theme Editor">
     <template v-slot:description>
-      Edit the currently selected theme. Press the save button to apply your
-      changes. By changing the name, you can create a new theme.
+      Edit the selected theme and press save to apply. Change the name to add it
+      as a new theme instead.
     </template>
 
     <ThemeEditor

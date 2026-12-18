@@ -52,7 +52,7 @@ const moveGroup = (groupIndex: number, direction: -1 | 1) => {
 <template>
   <SettingsSection ref="root" title="Link Editor">
     <template v-slot:description>
-      Add, edit and delete links which are displayed on the startpage.
+      Organize your links shown on the startpage in groups.
     </template>
 
     <LinkGroupComp

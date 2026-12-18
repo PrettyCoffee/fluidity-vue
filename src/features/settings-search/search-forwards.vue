@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import { ListItem, InputText, SettingsSection } from "@/components"
-import { searchQueryToken } from "@/data/search"
+import { ListItem, InputText } from "@/components"
 
 import AddItem from "./add-item.vue"
 
@@ -20,45 +19,34 @@ const deleteForwarding = (name: string) => {
 </script>
 
 <template>
-  <SettingsSection title="Forwardings">
-    <template v-slot:description>
-      Searching for a pattern opens its URL instead. Use
-      <code>{{ searchQueryToken }}</code> in both to pass on the rest of the
-      search, e.g. <code>r/{{ searchQueryToken }}</code
-      >.
-    </template>
+  <AddItem
+    v-model:entries="forwards"
+    subject="forwarding"
+    name-placeholder="Pattern"
+    url-placeholder="Forwarding URL"
+  />
 
-    <template v-slot:default>
-      <AddItem
-        v-model:entries="forwards"
-        subject="forwarding"
-        name-placeholder="Pattern"
-        url-placeholder="Forwarding URL"
+  <ul class="forwarding-list">
+    <ListItem
+      v-for="(url, name) in forwards"
+      :key="name"
+      class="forwarding-item"
+      :actions="[
+        {
+          icon: 'trash',
+          label: `Delete forwarding ${name}`,
+          onClick: () => deleteForwarding(name),
+        },
+      ]"
+    >
+      <span class="forwarding-name">{{ name }}</span>
+      <InputText
+        class="forwarding-url"
+        :model-value="url"
+        @update:model-value="updateForwardingValue(name, $event)"
       />
-
-      <ul class="forwarding-list">
-        <ListItem
-          v-for="(url, name) in forwards"
-          :key="name"
-          class="forwarding-item"
-          :actions="[
-            {
-              icon: 'trash',
-              label: `Delete forwarding ${name}`,
-              onClick: () => deleteForwarding(name),
-            },
-          ]"
-        >
-          <span class="forwarding-name">{{ name }}</span>
-          <InputText
-            class="forwarding-url"
-            :model-value="url"
-            @update:model-value="updateForwardingValue(name, $event)"
-          />
-        </ListItem>
-      </ul>
-    </template>
-  </SettingsSection>
+    </ListItem>
+  </ul>
 </template>
 
 <style scoped>
