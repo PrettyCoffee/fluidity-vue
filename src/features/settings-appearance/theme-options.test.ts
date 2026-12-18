@@ -38,4 +38,22 @@ describe("ThemeOptions", () => {
     await input("Animated grain filter").setValue(true)
     expect(config()).toStrictEqual({ ...defaultThemeConfig, grain: true })
   })
+
+  it("toggles following the cursor", async () => {
+    await input("Image tilt follows the cursor").setValue(false)
+    expect(config().tilt).toStrictEqual({
+      ...defaultThemeConfig.tilt,
+      followCursor: false,
+    })
+  })
+
+  it("sets the tilt independently of following the cursor", async () => {
+    await input("Horizontal image tilt").setValue("0.5")
+    await input("Vertical image tilt").setValue("-0.25")
+    expect(config().tilt).toStrictEqual({
+      followCursor: true,
+      x: 0.5,
+      y: -0.25,
+    })
+  })
 })

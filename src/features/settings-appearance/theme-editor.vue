@@ -2,11 +2,15 @@
 import { computed, ref, watchEffect } from "vue"
 
 import { InputText, InputLabel, IconButton, InputColor } from "@/components"
-import { type Colors, type Theme } from "@/data/themes"
+import { type Colors, type Theme, type ThemeConfig } from "@/data/themes"
 
 import ThemePreview from "./theme-preview.vue"
 
-const props = defineProps<{ currentTheme: Theme; themes: Theme[] }>()
+const props = defineProps<{
+  themeConfig: ThemeConfig
+  currentTheme: Theme
+  themes: Theme[]
+}>()
 
 const emit = defineEmits<{
   addTheme: [theme: Theme]
@@ -53,7 +57,11 @@ const editColor = (key: keyof Colors, value: string) => {
 
 <template>
   <div class="theme-editor">
-    <ThemePreview class="theme-preview" :theme="{ name, image, colors }" />
+    <ThemePreview
+      class="theme-preview"
+      :theme="{ name, image, colors }"
+      :tilt="themeConfig.tilt"
+    />
 
     <div class="input-row">
       <InputLabel label="Name" style="flex: 1">

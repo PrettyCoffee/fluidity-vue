@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useTemplateRef } from "vue"
+import { computed, useTemplateRef } from "vue"
 
 import { useUserConfigStore } from "@/stores/user-config"
 import { usePointerPosition } from "@/utils/use-pointer-position"
@@ -23,6 +23,12 @@ const pointer = usePointerPosition(position => {
     y: ((position.y - imgCenterY) / window.innerHeight) * 2,
   }
 })
+
+const tilt = computed(() => {
+  const { followCursor, x, y } = store.themeConfig.tilt
+  if (!followCursor) return { x, y }
+  return { x: pointer.x ?? x, y: pointer.y ?? y }
+})
 </script>
 
 <template>
@@ -31,8 +37,8 @@ const pointer = usePointerPosition(position => {
       alt=""
       :src="store.currentTheme.image"
       :style="{
-        '--pointer-x': pointer.x ?? 0.66,
-        '--pointer-y': pointer.y ?? -0.33,
+        '--pointer-x': tilt.x,
+        '--pointer-y': tilt.y,
       }"
     />
   </div>

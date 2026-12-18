@@ -35,7 +35,7 @@ const deleteTheme = (name: string) => {
 
     <div class="themes-slider">
       <ThemePicker
-        :current="themeConfig.current"
+        :theme-config="themeConfig"
         :themes="themes"
         @select-theme="selectTheme"
         @delete-theme="deleteTheme"

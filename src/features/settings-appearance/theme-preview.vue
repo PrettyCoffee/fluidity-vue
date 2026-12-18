@@ -3,6 +3,7 @@ import { type Theme } from "@/data/themes"
 
 defineProps<{
   theme: Theme
+  tilt?: { x: number; y: number }
 }>()
 </script>
 
@@ -18,6 +19,8 @@ defineProps<{
       '--stroke': `color-mix(in srgb, ${theme.colors.fg}, transparent)`,
       '--accent1': theme.colors.accent1,
       '--accent2': theme.colors.accent2,
+      '--tilt-x': tilt?.x ?? 0.66,
+      '--tilt-y': tilt?.y ?? -0.33,
     }"
   >
     <div class="content">
@@ -65,12 +68,14 @@ img {
   border-radius: 2cqw;
 
   --shadow: drop-shadow(
-    -0.75cqw 0.5cqw 0 color-mix(in srgb, var(--accent2) 40%, transparent)
+    calc(var(--tilt-x) * -1cqw) calc(var(--tilt-y) * -1cqw) 0
+      color-mix(in srgb, var(--accent2) 40%, transparent)
   );
   filter: var(--shadow) var(--shadow) var(--shadow) var(--shadow) var(--shadow);
 
-  transform: perspective(60rem) rotateY(10deg) rotateX(10deg) translateX(3cqw)
-    translateY(-1cqw);
+  transform: perspective(60rem) rotateY(calc(var(--tilt-x) * 15deg))
+    rotateX(calc(var(--tilt-y) * -15deg)) translateX(calc(var(--tilt-x) * 4cqw))
+    translateY(calc(var(--tilt-y) * 4cqw));
 }
 
 .tube-group {

@@ -4,7 +4,10 @@ export { default as IconButton } from "./icon-button.vue"
 export { default as InputColor } from "./input-color.vue"
 export { default as InputLabel } from "./input-label.vue"
 export { default as InputSearch } from "./input-search.vue"
-export { default as InputSwitch } from "./input-switch.vue"
+export {
+  default as InputSwitch,
+  type InputSwitchProps,
+} from "./input-switch.vue"
 export { default as InputText } from "./input-text.vue"
 export { default as SvgIcon, type SvgIconProps } from "./icons/svg-icon.vue"
 export { Tabs } from "./tabs"
@@ -14,4 +17,5 @@ export { default as VisuallyHidden } from "./visually-hidden.vue"
 export { default as MoveButton, type MoveButtonProps } from "./move-button.vue"
 export { default as ListItem } from "./list-item.vue"
 export { default as SettingsSection } from "./settings-section.vue"
+export { default as InputRange, type InputRangeProps } from "./input-range.vue"
 export { default as GrainFilter } from "./grain-filter.vue"

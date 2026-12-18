@@ -52,10 +52,12 @@ export interface ThemeConfig {
   current: string
   random: boolean
   grain: boolean
+  tilt: { followCursor: boolean; x: number; y: number }
 }
 
 export const defaultThemeConfig: ThemeConfig = {
   current: defaultTheme.name,
   random: false,
   grain: true,
+  tilt: { followCursor: true, x: 0.7, y: -0.4 },
 }

@@ -2,11 +2,14 @@
 import { computed } from "vue"
 
 import { IconButton } from "@/components"
-import { type Theme } from "@/data/themes"
+import { type Theme, type ThemeConfig } from "@/data/themes"
 
 import ThemePreview from "./theme-preview.vue"
 
-const props = defineProps<{ current: string; themes: Theme[] }>()
+const props = defineProps<{
+  themeConfig: ThemeConfig
+  themes: Theme[]
+}>()
 
 const emit = defineEmits<{
   selectTheme: [name: string]
@@ -33,15 +36,15 @@ const sortedThemes = computed(() =>
           type="radio"
           name="theme-option"
           :value="theme.name"
-          :checked="current === theme.name"
+          :checked="themeConfig.current === theme.name"
           @change="handleChecked"
         />
 
-        <ThemePreview :theme="theme" />
+        <ThemePreview :theme="theme" :tilt="themeConfig.tilt" />
 
         <div class="theme-name">{{ theme.name }}</div>
       </label>
-      <div class="delete-theme">
+      <div class="delete-theme" v-if="themes.length > 1">
         <IconButton
           size="sm"
           icon="trash"
