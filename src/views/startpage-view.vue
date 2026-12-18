@@ -33,8 +33,11 @@ import MainImage from "./startpage/main-image.vue"
 <style scoped>
 .startpage-layout {
   height: 100%;
+  width: 100%;
+  max-width: 120rem;
   display: flex;
   flex-direction: column;
+  margin: auto;
 }
 
 .settings-button {

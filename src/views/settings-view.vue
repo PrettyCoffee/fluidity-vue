@@ -80,9 +80,12 @@ onMounted(() => {
 
 <style scoped>
 .settings-layout {
-  height: 100%;
   display: flex;
+  height: 100%;
+  width: 100%;
+  max-width: 120rem;
   padding: 3rem 6rem;
+  margin: auto;
 }
 
 .flex-grow {

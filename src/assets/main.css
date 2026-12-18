@@ -54,6 +54,7 @@ body,
 
   color: var(--color-text);
   background: var(--color-background);
+  scrollbar-color: var(--color-stroke) var(--color-background);
 }
 
 [data-theme-invert] {
