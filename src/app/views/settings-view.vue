@@ -6,10 +6,8 @@ import { GlitchEffect, IconButton, Tabs } from "@/components"
 import SettingsAppearance from "@/features/settings-appearance/settings-appearance.vue"
 import SettingsBookmarks from "@/features/settings-bookmarks/settings-bookmarks.vue"
 import SettingsSearch from "@/features/settings-search/settings-search.vue"
-import { useUserConfigStore } from "@/stores/user-config"
 
 const router = useRouter()
-const userConfig = useUserConfigStore()
 
 const tabs = [
   { value: "bookmarks", label: "Bookmarks" },
@@ -53,25 +51,13 @@ onMounted(() => {
 
       <div class="content">
         <Tabs.Panel value="bookmarks" class="panel">
-          <SettingsBookmarks
-            :bookmarkGroups="userConfig.bookmarks"
-            @update:bookmarkGroups="userConfig.setBookmarks"
-          />
+          <SettingsBookmarks />
         </Tabs.Panel>
         <Tabs.Panel value="appearance" class="panel">
-          <SettingsAppearance
-            :currentTheme="userConfig.currentTheme"
-            :themeConfig="userConfig.themeConfig"
-            :themes="userConfig.themes"
-            @update:themeConfig="userConfig.setThemeConfig"
-            @update:themes="userConfig.setThemes"
-          />
+          <SettingsAppearance />
         </Tabs.Panel>
         <Tabs.Panel value="search" class="panel">
-          <SettingsSearch
-            :search="userConfig.search"
-            @update:search="userConfig.setSearch"
-          />
+          <SettingsSearch />
         </Tabs.Panel>
       </div>
     </Tabs.Group>

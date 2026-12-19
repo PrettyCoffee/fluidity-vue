@@ -1,15 +1,12 @@
 <script setup lang="ts">
 import { SettingsSection } from "@/components"
-import { searchQueryToken, type Search } from "@/data/search"
+import { searchQueryToken } from "@/data/search"
+import { useUserConfigStore } from "@/stores/user-config"
 
 import SearchEngines from "./search-engines.vue"
 import SearchForwards from "./search-forwards.vue"
 
-const search = defineModel<Search>("search", { required: true })
-
-const update = (patch: Partial<Search>) => {
-  search.value = { ...search.value, ...patch }
-}
+const userConfig = useUserConfigStore()
 </script>
 
 <template>
@@ -21,10 +18,10 @@ const update = (patch: Partial<Search>) => {
       </template>
 
       <SearchEngines
-        :default-engine="search.engine"
-        :engines="search.engines"
-        @update:default-engine="engine => update({ engine })"
-        @update:engines="engines => update({ engines })"
+        :default-engine="userConfig.search.engine"
+        :engines="userConfig.search.engines"
+        @update:default-engine="engine => userConfig.setSearch({ engine })"
+        @update:engines="engines => userConfig.setSearch({ engines })"
       />
     </SettingsSection>
 
@@ -35,8 +32,8 @@ const update = (patch: Partial<Search>) => {
         forwarding text and url to define patterns.
       </template>
       <SearchForwards
-        :forwards="search.forwards"
-        @update:forwards="forwards => update({ forwards })"
+        :forwards="userConfig.search.forwards"
+        @update:forwards="forwards => userConfig.setSearch({ forwards })"
       />
     </SettingsSection>
   </div>

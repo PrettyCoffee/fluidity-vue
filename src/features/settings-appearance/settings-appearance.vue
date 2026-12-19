@@ -1,31 +1,29 @@
 <script setup lang="ts">
 import { SettingsSection } from "@/components"
-import { type Theme, type ThemeConfig } from "@/data/themes"
+import { type Theme } from "@/data/themes"
+import { useUserConfigStore } from "@/stores/user-config"
 
 import ThemeEditor from "./theme-editor.vue"
 import ThemeOptions from "./theme-options.vue"
 import ThemePicker from "./theme-picker.vue"
 
-const themeConfig = defineModel<ThemeConfig>("themeConfig", { required: true })
-const themes = defineModel<Theme[]>("themes", { required: true })
+const userConfig = useUserConfigStore()
 
-defineProps<{ currentTheme: Theme }>()
-
-const selectTheme = (current: string) => {
-  themeConfig.value = { ...themeConfig.value, current }
-}
+const selectTheme = (current: string) => userConfig.setThemeConfig({ current })
 
 const addTheme = (data: Theme) => {
-  themes.value = [...themes.value, data]
-  themeConfig.value = { ...themeConfig.value, current: data.name }
+  userConfig.setThemes([...userConfig.themes, data])
+  userConfig.setThemeConfig({ current: data.name })
 }
+
 const editTheme = (data: Theme) => {
-  themes.value = themes.value.map(theme =>
-    theme.name === data.name ? data : theme,
+  userConfig.setThemes(
+    userConfig.themes.map(theme => (theme.name === data.name ? data : theme)),
   )
 }
+
 const deleteTheme = (name: string) => {
-  themes.value = themes.value.filter(theme => theme.name !== name)
+  userConfig.setThemes(userConfig.themes.filter(theme => theme.name !== name))
 }
 </script>
 
@@ -37,8 +35,8 @@ const deleteTheme = (name: string) => {
 
     <div class="themes-slider">
       <ThemePicker
-        :theme-config="themeConfig"
-        :themes="themes"
+        :theme-config="userConfig.themeConfig"
+        :themes="userConfig.themes"
         @select-theme="selectTheme"
         @delete-theme="deleteTheme"
       />
@@ -52,9 +50,9 @@ const deleteTheme = (name: string) => {
     </template>
 
     <ThemeEditor
-      :theme-config="themeConfig"
-      v-model:themes="themes"
-      :current-theme="currentTheme"
+      :theme-config="userConfig.themeConfig"
+      :themes="userConfig.themes"
+      :current-theme="userConfig.currentTheme"
       @add-theme="addTheme"
       @edit-theme="editTheme"
     />
@@ -65,7 +63,10 @@ const deleteTheme = (name: string) => {
       Cosmetic settings that are applied globally.
     </template>
 
-    <ThemeOptions v-model:theme-config="themeConfig" />
+    <ThemeOptions
+      :theme-config="userConfig.themeConfig"
+      @update:theme-config="userConfig.setThemeConfig"
+    />
   </SettingsSection>
 </template>
 

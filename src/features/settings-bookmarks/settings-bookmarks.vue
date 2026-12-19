@@ -2,15 +2,14 @@
 import { onMounted, ref, useTemplateRef } from "vue"
 
 import { TextButton, SettingsSection } from "@/components"
+import { useUserConfigStore } from "@/stores/user-config"
 import { moveItem } from "@/utils/move-item"
 
 import BookmarkGroupComp from "./bookmark-group.vue"
 import { focus, selectGroup, selectMoveButton } from "./bookmark-selectors.ts"
 import type { BookmarkGroup } from "@/data/bookmarks"
 
-const bookmarkGroups = defineModel<BookmarkGroup[]>("bookmarkGroups", {
-  required: true,
-})
+const userConfig = useUserConfigStore()
 
 const root = useTemplateRef<HTMLElement>("root")
 
@@ -18,31 +17,33 @@ const didMount = ref(false)
 onMounted(() => (didMount.value = true))
 
 const updateGroup = (groupIndex: number, patch: Partial<BookmarkGroup>) => {
-  bookmarkGroups.value = bookmarkGroups.value.map((group, index) =>
-    index === groupIndex ? { ...group, ...patch } : group,
+  userConfig.setBookmarks(
+    userConfig.bookmarks.map((group, index) =>
+      index === groupIndex ? { ...group, ...patch } : group,
+    ),
   )
 }
 
 const addGroup = () => {
-  bookmarkGroups.value = [
-    ...bookmarkGroups.value,
+  userConfig.setBookmarks([
+    ...userConfig.bookmarks,
     {
       id: crypto.randomUUID(),
       title: "Group Name",
       items: [{ label: "Some Bookmark", value: "https://example.com" }],
     },
-  ]
+  ])
 }
 
 const deleteGroup = (groupIndex: number) => {
-  bookmarkGroups.value = bookmarkGroups.value.filter(
-    (_, index) => index !== groupIndex,
+  userConfig.setBookmarks(
+    userConfig.bookmarks.filter((_, index) => index !== groupIndex),
   )
 }
 
 const moveGroup = (groupIndex: number, direction: -1 | 1) => {
   const target = groupIndex + direction
-  bookmarkGroups.value = moveItem(bookmarkGroups.value, groupIndex, target)
+  userConfig.setBookmarks(moveItem(userConfig.bookmarks, groupIndex, target))
 
   const moveButton = selectMoveButton(
     selectGroup(root.value, groupIndex + direction),
@@ -59,13 +60,13 @@ const moveGroup = (groupIndex: number, direction: -1 | 1) => {
     </template>
 
     <BookmarkGroupComp
-      v-for="(group, groupIndex) in bookmarkGroups"
+      v-for="(group, groupIndex) in userConfig.bookmarks"
       :key="group.id"
       :id="group.id"
       :title="group.title"
       :items="group.items"
       :move-up-disabled="groupIndex === 0"
-      :move-down-disabled="groupIndex === bookmarkGroups.length - 1"
+      :move-down-disabled="groupIndex === userConfig.bookmarks.length - 1"
       :initial-editing="didMount"
       @update:items="items => updateGroup(groupIndex, { items })"
       @update:title="title => updateGroup(groupIndex, { title })"

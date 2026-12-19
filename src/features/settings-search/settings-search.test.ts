@@ -1,7 +1,9 @@
 import { mount, type VueWrapper } from "@vue/test-utils"
-import { describe, expect, it } from "vitest"
+import { createPinia, setActivePinia } from "pinia"
+import { beforeEach, describe, expect, it } from "vitest"
 
 import { searchQueryToken, type Search } from "@/data/search"
+import { useUserConfigStore } from "@/stores/user-config"
 import { accessibleText } from "@/utils/accessible-text"
 
 import SettingsSearch from "./settings-search.vue"
@@ -18,15 +20,12 @@ const search: Search = {
 
 let wrapper: VueWrapper<InstanceType<typeof SettingsSearch>>
 
-const mountComponent = () =>
-  mount(SettingsSearch, {
-    props: {
-      search,
-      "onUpdate:search": (value: Search) => wrapper.setProps({ search: value }),
-    },
-  })
+const mountComponent = () => {
+  useUserConfigStore().setSearch(search)
+  return mount(SettingsSearch)
+}
 
-const lastSearch = () => wrapper.props("search")
+const lastSearch = () => useUserConfigStore().search
 
 const button = (label: string) => {
   const match = wrapper
@@ -52,6 +51,11 @@ const fillForm = async (label: string, name: string, url: string) => {
 }
 
 describe("SettingsSearch", () => {
+  beforeEach(() => {
+    localStorage.clear()
+    setActivePinia(createPinia())
+  })
+
   it("lists engines", () => {
     wrapper = mountComponent()
     expect(
