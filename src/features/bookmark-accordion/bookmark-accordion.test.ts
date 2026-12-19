@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it } from "vitest"
 import { useUserConfigStore } from "@/stores/user-config"
 import { accessibleText } from "@/utils/accessible-text"
 
-import BookmarkGroups from "./bookmark-groups.vue"
+import BookmarkGroups from "./bookmark-accordion.vue"
 import type { BookmarkGroup } from "@/data/bookmarks"
 
 const groups: BookmarkGroup[] = [

@@ -2,12 +2,11 @@
 import { RouterLink } from "vue-router"
 
 import { IconButton } from "@/components"
+import BookmarkGroups from "@/features/bookmark-accordion/bookmark-accordion.vue"
+import DateTime from "@/features/date-time/date-time.vue"
+import MainImage from "@/features/main-image/main-image.vue"
 import SearchBar from "@/features/search-bar/search-bar.vue"
 import { useUserConfigStore } from "@/stores/user-config"
-
-import BookmarkGroups from "./startpage/bookmark-groups.vue"
-import DateTime from "./startpage/date-time.vue"
-import MainImage from "./startpage/main-image.vue"
 
 const userConfig = useUserConfigStore()
 </script>

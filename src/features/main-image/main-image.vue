@@ -2,7 +2,8 @@
 import { computed, useTemplateRef } from "vue"
 
 import { useUserConfigStore } from "@/stores/user-config"
-import { usePointerPosition } from "@/utils/use-pointer-position"
+
+import { usePointerPosition } from "./use-pointer-position"
 
 const store = useUserConfigStore()
 

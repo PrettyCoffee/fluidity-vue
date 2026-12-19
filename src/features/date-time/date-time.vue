@@ -25,7 +25,8 @@ const getLocalDate = (date: Date) =>
 import { computed } from "vue"
 
 import { GlitchEffect } from "@/components"
-import { useNow } from "@/composables/use-now"
+
+import { useNow } from "./use-now"
 
 const now = useNow()
 

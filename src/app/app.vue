@@ -2,9 +2,9 @@
 import { watchEffect } from "vue"
 import { RouterView } from "vue-router"
 
-import { GrainFilter } from "./components"
-import { useUserConfigStore } from "./stores/user-config"
-import { syncFaviconColors } from "./utils/sync-favicon-colors"
+import { GrainFilter } from "@/components"
+import { useUserConfigStore } from "@/stores/user-config"
+import { syncFaviconColors } from "@/utils/sync-favicon-colors"
 
 const userConfig = useUserConfigStore()
 watchEffect(() => {
