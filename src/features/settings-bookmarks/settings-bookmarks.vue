@@ -44,7 +44,6 @@ const moveGroup = (groupIndex: number, direction: -1 | 1) => {
   const target = groupIndex + direction
   bookmarkGroups.value = moveItem(bookmarkGroups.value, groupIndex, target)
 
-  console.log(root.value)
   const moveButton = selectMoveButton(
     selectGroup(root.value, groupIndex + direction),
     direction === -1 ? "up" : "down",

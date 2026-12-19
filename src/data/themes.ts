@@ -3,6 +3,7 @@ export interface Colors {
   fg: string
   accent1: string
   accent2: string
+  favicon?: string
 }
 
 export interface Theme {

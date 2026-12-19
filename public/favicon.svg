@@ -1,0 +1,26 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  fill="none"
+>
+  <style>
+    :root {
+      --bg: #2E2E2E;
+      --fg: #E6E6E6;
+      --accent1: #FFB4E6;
+      --accent2: #B4FFE6;
+    }
+  </style>
+
+  <path
+    d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41L13.7 2.71a2.41 2.41 0 0 0-3.41 0z"
+    stroke="var(--accent1)"
+    stroke-width="2"
+    fill="var(--bg)"
+  />
+
+  <path d="M12 8v8" stroke="var(--fg)"  stroke-width="2"/>
+  <path d="M8 12h8" stroke="var(--fg)"  stroke-width="2"/>
+</svg>

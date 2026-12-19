@@ -32,23 +32,21 @@ const themeExists = computed(() =>
   props.themes.some(theme => theme.name === name.value),
 )
 
-const themeChanged = computed(
-  () =>
-    props.currentTheme.name !== name.value ||
-    props.currentTheme.image !== image.value ||
-    props.currentTheme.colors.bg !== colors.value.bg ||
-    props.currentTheme.colors.fg !== colors.value.fg ||
-    props.currentTheme.colors.accent1 !== colors.value.accent1 ||
-    props.currentTheme.colors.accent2 !== colors.value.accent2,
-)
-
 const colorLabels: Record<keyof Colors, string> = {
   bg: "Background",
   fg: "Text & Border",
   accent1: "Accent 1",
   accent2: "Accent 2",
+  favicon: "Favicon",
 }
 const colorKeys = Object.keys(colorLabels) as (keyof Colors)[]
+
+const themeChanged = computed(
+  () =>
+    props.currentTheme.name !== name.value ||
+    props.currentTheme.image !== image.value ||
+    colorKeys.some(key => props.currentTheme.colors[key] !== colors.value[key]),
+)
 
 const editColor = (key: keyof Colors, value: string) => {
   colors.value = { ...colors.value, [key]: value }
@@ -101,6 +99,7 @@ const editColor = (key: keyof Colors, value: string) => {
     <div class="input-row">
       <InputLabel v-for="key in colorKeys" :key="key" :label="colorLabels[key]">
         <InputColor
+          :placeholder="key === 'favicon' ? 'Default' : undefined"
           :model-value="colors[key]"
           @update:model-value="editColor(key, $event)"
         />
@@ -134,8 +133,8 @@ const editColor = (key: keyof Colors, value: string) => {
 
   & > input,
   & > *:has(input) {
-    flex: 1 1 10rem;
-    min-width: 10rem;
+    flex: 1 1 7.5rem;
+    min-width: 7.5rem;
   }
 }
 </style>
