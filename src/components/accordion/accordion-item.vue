@@ -6,7 +6,7 @@ import {
   useAccordionGroupContext,
 } from "./accordion-context"
 
-export interface AccordionItemProps {
+interface AccordionItemProps {
   /** Identifies the item, used as the Accordion.Group's v-model value. */
   value: string
 }

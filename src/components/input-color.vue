@@ -1,5 +1,5 @@
 <script setup lang="ts">
-export interface InputColorProps {
+interface InputColorProps {
   placeholder?: string
 }
 defineProps<InputColorProps>()

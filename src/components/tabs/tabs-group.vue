@@ -3,7 +3,7 @@ import { provide, readonly, ref, useId } from "vue"
 
 import { tabsContextKey } from "./tabs-context"
 
-export interface TabsGroupProps {
+interface TabsGroupProps {
   initialValue: string
 }
 const props = defineProps<TabsGroupProps>()

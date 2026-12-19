@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useTabsContext } from "./tabs-context"
 
-export interface TabsPanelProps {
+interface TabsPanelProps {
   value: string
 }
 defineProps<TabsPanelProps>()

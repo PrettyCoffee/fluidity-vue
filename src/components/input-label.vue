@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import VisuallyHidden from "./visually-hidden.vue"
 
-export interface InputLabelProps {
+interface InputLabelProps {
   label: string
   hideLabel?: boolean
   displayValue?: string

@@ -3,7 +3,7 @@ import { onBeforeUnmount, onMounted, ref } from "vue"
 
 import { randomBetween } from "@/utils/random-between"
 
-export interface GlitchEffectProps {
+interface GlitchEffectProps {
   disabled?: boolean
   type?: "hover" | "auto"
 }

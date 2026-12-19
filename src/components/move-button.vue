@@ -2,7 +2,7 @@
 import SvgIcon from "./icons/svg-icon.vue"
 import VisuallyHidden from "./visually-hidden.vue"
 
-export interface MoveButtonProps {
+interface MoveButtonProps {
   subject: string
   upDisabled?: boolean
   downDisabled?: boolean

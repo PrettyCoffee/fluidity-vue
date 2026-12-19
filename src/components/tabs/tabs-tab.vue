@@ -3,7 +3,7 @@ import { computed } from "vue"
 
 import { useTabsContext } from "./tabs-context"
 
-export interface TabsTabProps {
+interface TabsTabProps {
   value: string
 }
 const props = defineProps<TabsTabProps>()

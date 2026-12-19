@@ -15,7 +15,7 @@ import { accordionGroupContextKey } from "./accordion-context"
 defineSlots<{
   default?: () => unknown
 }>()
-export interface AccordionGroupProps {
+interface AccordionGroupProps {
   initialValue?: string
 }
 const props = defineProps<AccordionGroupProps>()

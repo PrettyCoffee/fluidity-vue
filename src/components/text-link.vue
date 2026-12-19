@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import GlitchEffect from "./glitch-effect.vue"
 
-export interface TextLinkProps {
+interface TextLinkProps {
   href: string
   label: string
 }

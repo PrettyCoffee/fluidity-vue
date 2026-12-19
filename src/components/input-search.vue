@@ -3,7 +3,7 @@ import { ref } from "vue"
 
 import IconButton from "./icon-button.vue"
 
-export interface InputSearchProps {
+interface InputSearchProps {
   placeholder?: string
   autofocus?: boolean
 }

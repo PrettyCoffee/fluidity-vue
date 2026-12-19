@@ -2,7 +2,7 @@
 import GlitchEffect from "./glitch-effect.vue"
 import SvgIcon, { type SvgIconProps } from "./icons/svg-icon.vue"
 
-export interface TextButtonProps {
+interface TextButtonProps {
   type?: "reset" | "submit" | "button"
   icon?: SvgIconProps["name"]
   noGlitch?: boolean

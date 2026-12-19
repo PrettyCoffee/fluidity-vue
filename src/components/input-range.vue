@@ -1,5 +1,5 @@
 <script setup lang="ts">
-export interface InputRangeProps {
+interface InputRangeProps {
   min: number
   max: number
   step: number
