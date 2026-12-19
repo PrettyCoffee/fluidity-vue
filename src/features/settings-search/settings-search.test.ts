@@ -1,10 +1,9 @@
 import { mount, type VueWrapper } from "@vue/test-utils"
-import { createPinia, setActivePinia } from "pinia"
-import { beforeEach, describe, expect, it } from "vitest"
+import { describe, expect, it } from "vitest"
 
 import { searchQueryToken, type Search } from "@/data/search"
 import { useUserConfigStore } from "@/stores/user-config"
-import { accessibleText } from "@/utils/accessible-text"
+import { findByText } from "@/testing"
 
 import SettingsSearch from "./settings-search.vue"
 
@@ -27,13 +26,7 @@ const mountComponent = () => {
 
 const lastSearch = () => useUserConfigStore().search
 
-const button = (label: string) => {
-  const match = wrapper
-    .findAll("button")
-    .find(b => accessibleText(b.element) === label)
-  if (!match) throw new Error(`No button labelled "${label}"`)
-  return match
-}
+const button = (label: string) => findByText(wrapper, "button", label)
 
 const form = (label: string) => {
   const submit = button(label)
@@ -51,11 +44,6 @@ const fillForm = async (label: string, name: string, url: string) => {
 }
 
 describe("SettingsSearch", () => {
-  beforeEach(() => {
-    localStorage.clear()
-    setActivePinia(createPinia())
-  })
-
   it("lists engines", () => {
     wrapper = mountComponent()
     expect(

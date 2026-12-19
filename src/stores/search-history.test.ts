@@ -1,14 +1,9 @@
 import { createPinia, setActivePinia } from "pinia"
-import { beforeEach, describe, expect, it } from "vitest"
+import { describe, expect, it } from "vitest"
 
 import { useSearchHistoryStore } from "./search-history"
 
 describe("useSearchHistoryStore", () => {
-  beforeEach(() => {
-    localStorage.clear()
-    setActivePinia(createPinia())
-  })
-
   it("adds new entries to the front", () => {
     const history = useSearchHistoryStore()
     history.add("a")

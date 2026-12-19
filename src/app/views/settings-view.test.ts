@@ -1,10 +1,9 @@
 import { mount } from "@vue/test-utils"
-import { createPinia, setActivePinia } from "pinia"
-import { afterEach, beforeEach, describe, expect, it } from "vitest"
+import { describe, expect, it } from "vitest"
 import { defineComponent } from "vue"
 import { createMemoryHistory, createRouter } from "vue-router"
 
-import { accessibleText } from "@/utils/accessible-text"
+import { accessibleText, findByText } from "@/testing"
 
 import SettingsView from "./settings-view.vue"
 
@@ -25,24 +24,10 @@ const mountComponent = async () => {
 }
 type Wrapper = Awaited<ReturnType<typeof mountComponent>>["wrapper"]
 
-const tab = (wrapper: Wrapper, label: string) => {
-  const match = wrapper
-    .findAll("[role=tab]")
-    .find(t => accessibleText(t.element) === label)
-  if (!match) throw new Error(`No tab labelled "${label}"`)
-  return match
-}
+const tab = (wrapper: Wrapper, label: string) =>
+  findByText(wrapper, "[role=tab]", label)
 
 describe("SettingsView", () => {
-  beforeEach(() => {
-    localStorage.clear()
-    setActivePinia(createPinia())
-  })
-
-  afterEach(() => {
-    document.body.innerHTML = ""
-  })
-
   it("renders the title and all tabs", async () => {
     const { wrapper } = await mountComponent()
     expect(wrapper.find("h1").text()).toBe("Settings")
@@ -70,10 +55,7 @@ describe("SettingsView", () => {
 
   it("navigates to the startpage when closing", async () => {
     const { wrapper, router } = await mountComponent()
-    const close = wrapper
-      .findAll("button")
-      .find(b => b.text() === "Close settings")
-    await close?.trigger("click")
+    await findByText(wrapper, "button", "Close settings").trigger("click")
     await router.isReady()
     await new Promise(resolve => setTimeout(resolve))
     expect(router.currentRoute.value.name).toBe("startpage")

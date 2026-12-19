@@ -1,9 +1,8 @@
 import { mount } from "@vue/test-utils"
-import { createPinia, setActivePinia } from "pinia"
 import { beforeEach, describe, expect, it } from "vitest"
 
 import { useUserConfigStore } from "@/stores/user-config"
-import { accessibleText } from "@/utils/accessible-text"
+import { accessibleText } from "@/testing"
 
 import BookmarkGroups from "./bookmark-accordion.vue"
 import type { BookmarkGroup } from "@/data/bookmarks"
@@ -26,8 +25,6 @@ const groups: BookmarkGroup[] = [
 
 describe("BookmarkGroups", () => {
   beforeEach(() => {
-    localStorage.clear()
-    setActivePinia(createPinia())
     useUserConfigStore().bookmarks = groups
   })
 

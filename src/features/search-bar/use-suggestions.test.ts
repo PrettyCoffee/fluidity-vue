@@ -1,4 +1,3 @@
-import { createPinia, setActivePinia } from "pinia"
 import { beforeEach, describe, expect, it } from "vitest"
 import { ref } from "vue"
 
@@ -17,8 +16,6 @@ const setup = (query: string) => {
 
 describe("useSuggestions", () => {
   beforeEach(() => {
-    localStorage.clear()
-    setActivePinia(createPinia())
     const userConfig = useUserConfigStore()
     userConfig.bookmarks = [
       {

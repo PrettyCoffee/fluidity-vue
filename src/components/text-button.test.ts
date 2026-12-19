@@ -1,7 +1,7 @@
 import { mount } from "@vue/test-utils"
 import { describe, expect, it } from "vitest"
 
-import { accessibleText } from "@/utils/accessible-text"
+import { accessibleText } from "@/testing"
 
 import TextButton from "./text-button.vue"
 

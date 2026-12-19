@@ -1,5 +1,4 @@
 import { mount } from "@vue/test-utils"
-import { createPinia, setActivePinia } from "pinia"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { defaultSearch, searchQueryToken } from "@/data/search"
@@ -67,15 +66,12 @@ describe("SearchBar", () => {
   const location = { href: "" }
 
   beforeEach(() => {
-    localStorage.clear()
-    setActivePinia(createPinia())
     location.href = ""
     vi.stubGlobal("location", location)
   })
 
   afterEach(() => {
     vi.unstubAllGlobals()
-    document.body.innerHTML = ""
   })
 
   describe("rendering", () => {

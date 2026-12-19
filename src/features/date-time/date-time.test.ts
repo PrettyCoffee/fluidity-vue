@@ -2,7 +2,7 @@ import { mount } from "@vue/test-utils"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { nextTick } from "vue"
 
-import { accessibleText } from "@/utils/accessible-text"
+import { accessibleText } from "@/testing"
 
 import DateTime from "./date-time.vue"
 

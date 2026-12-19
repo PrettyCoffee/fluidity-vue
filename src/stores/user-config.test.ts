@@ -1,5 +1,4 @@
-import { createPinia, setActivePinia } from "pinia"
-import { vi, afterEach, beforeEach, describe, expect, it } from "vitest"
+import { vi, afterEach, describe, expect, it } from "vitest"
 
 import { defaultSearch } from "@/data/search"
 import {
@@ -29,11 +28,6 @@ const readValue = (key: string) =>
   JSON.parse(localStorage.getItem(`fluidity-vue/${key}`) ?? "null")
 
 describe("useUserConfigStore", () => {
-  beforeEach(() => {
-    localStorage.clear()
-    setActivePinia(createPinia())
-  })
-
   afterEach(() => {
     vi.restoreAllMocks()
   })

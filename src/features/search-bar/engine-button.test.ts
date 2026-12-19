@@ -1,6 +1,5 @@
 import { mount } from "@vue/test-utils"
-import { createPinia, setActivePinia } from "pinia"
-import { beforeEach, describe, expect, it } from "vitest"
+import { describe, expect, it } from "vitest"
 
 import { defaultSearch, searchEngines, searchQueryToken } from "@/data/search"
 import { useUserConfigStore } from "@/stores/user-config"
@@ -17,11 +16,6 @@ const mountComponent = (engine: string) => {
 }
 
 describe("EngineButton", () => {
-  beforeEach(() => {
-    localStorage.clear()
-    setActivePinia(createPinia())
-  })
-
   it("names the current engine", () => {
     const { wrapper } = mountComponent("Google")
     expect(wrapper.find("button").text()).toContain("Google")

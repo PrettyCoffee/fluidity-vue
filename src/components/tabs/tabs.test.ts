@@ -1,5 +1,5 @@
 import { mount } from "@vue/test-utils"
-import { afterEach, describe, expect, it } from "vitest"
+import { describe, expect, it } from "vitest"
 import { defineComponent, h } from "vue"
 
 import { Tabs } from "."
@@ -42,10 +42,6 @@ const selectedTab = (wrapper: Wrapper) =>
 const panels = (wrapper: Wrapper) => wrapper.findAll("[role=tabpanel]")
 
 describe("Tabs", () => {
-  afterEach(() => {
-    document.body.innerHTML = ""
-  })
-
   it("renders a tab for every item inside a tablist", () => {
     const wrapper = mountComponent()
     expect(wrapper.find("[role=tablist]").exists()).toBeTruthy()

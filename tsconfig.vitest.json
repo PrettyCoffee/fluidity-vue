@@ -1,7 +1,7 @@
 {
   "extends": "./tsconfig.app.json",
 
-  "include": ["src/**/*.test.*", "vitest.setup.ts", "env.d.ts"],
+  "include": ["src/**/*.test.*", "src/testing/**/*", "env.d.ts"],
   "exclude": [],
 
   "compilerOptions": {

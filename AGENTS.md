@@ -33,6 +33,7 @@ src/
   data/              Static data, types and defaults
   features/          Purpose-bound features
   stores/            Pinia stores
+  testing/           Vitest setup and shared test helpers
   utils/             Generic, framework-independent helpers
 ```
 
@@ -64,6 +65,8 @@ src/
 ## Testing
 
 - Co-located `*.test.ts`; import `describe`, `it`, `expect` from `vitest` explicitly.
+- `src/testing/setup.ts` runs for every test: it clears `localStorage`, activates a fresh Pinia and auto-unmounts wrappers. Don't repeat that in test files.
+- Shared test helpers live in `src/testing` and are imported from `@/testing` (e.g. `findByText`, `accessibleText`). Move a helper there once a second test file needs it.
 - Test behavior (rendered output, events, v-model), not implementation details.
 - happy-dom has no layout or CSS engine (sizes are 0, styles aren't applied): test DOM/ARIA state, not visuals.
 - New components and non-trivial utils get tests; stores only with logic beyond get/set.
