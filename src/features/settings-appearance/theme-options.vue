@@ -20,6 +20,11 @@ const updateTilt = (patch: Partial<ThemeConfig["tilt"]>) => {
       @update:model-value="random => update({ random })"
     />
     <InputSwitch
+      label="Display time and date"
+      :model-value="themeConfig.clock"
+      @update:model-value="clock => update({ clock })"
+    />
+    <InputSwitch
       label="Animated grain filter"
       :model-value="themeConfig.grain"
       @update:model-value="grain => update({ grain })"

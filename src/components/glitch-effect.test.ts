@@ -1,5 +1,5 @@
 import { mount } from "@vue/test-utils"
-import { describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 
 import GlitchEffect from "./glitch-effect.vue"
 
@@ -24,5 +24,36 @@ describe("GlitchEffect", () => {
       slots: { default: "<span>Add group</span>" },
     })
     expect(wrapper.html()).toBe("<span>Add group</span>")
+  })
+
+  describe("auto glitching", () => {
+    afterEach(() => {
+      vi.useRealTimers()
+      vi.restoreAllMocks()
+    })
+
+    const isGlitching = (wrapper: ReturnType<typeof mount>) =>
+      wrapper.find(".glitch-effect.auto").attributes("data-glitching") ===
+      "true"
+
+    it("glitches briefly after a random delay, then again after a new one", async () => {
+      vi.useFakeTimers()
+      const random = vi.spyOn(Math, "random").mockReturnValue(0.5)
+      const wrapper = mount(GlitchEffect, {
+        props: { type: "auto" },
+        slots: { default: "Hello" },
+      })
+      expect(isGlitching(wrapper)).toBeFalsy()
+
+      await vi.advanceTimersByTimeAsync(2000)
+      expect(isGlitching(wrapper)).toBeTruthy()
+
+      random.mockReturnValue(0)
+      await vi.advanceTimersByTimeAsync(450)
+      expect(isGlitching(wrapper)).toBeFalsy()
+
+      await vi.advanceTimersByTimeAsync(1000)
+      expect(isGlitching(wrapper)).toBeTruthy()
+    })
   })
 })

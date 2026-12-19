@@ -12,6 +12,7 @@ export default defineConfig({
     },
   },
   test: {
+    setupFiles: ["./vitest.setup.ts"],
     environment: "happy-dom",
     exclude: configDefaults.exclude,
     root: fileURLToPath(new URL("./", import.meta.url)),

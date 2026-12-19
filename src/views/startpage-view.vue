@@ -3,9 +3,13 @@ import { RouterLink } from "vue-router"
 
 import { IconButton } from "@/components"
 import SearchBar from "@/features/search-bar/search-bar.vue"
+import { useUserConfigStore } from "@/stores/user-config"
 
 import BookmarkGroups from "./startpage/bookmark-groups.vue"
+import DateTime from "./startpage/date-time.vue"
 import MainImage from "./startpage/main-image.vue"
+
+const userConfig = useUserConfigStore()
 </script>
 
 <template>
@@ -18,6 +22,11 @@ import MainImage from "./startpage/main-image.vue"
         @click="navigate"
       />
     </RouterLink>
+
+    <header class="header-layout" v-if="userConfig.themeConfig.clock">
+      <DateTime />
+    </header>
+    <div v-else class="flex-grow" />
 
     <div class="main-layout">
       <MainImage />
@@ -46,8 +55,16 @@ import MainImage from "./startpage/main-image.vue"
   right: 1rem;
 }
 
-.main-layout {
+.flex-grow {
   flex: 1;
+}
+
+.header-layout {
+  flex: 1;
+  margin: 3rem 6rem 0;
+}
+
+.main-layout {
   gap: 6rem;
   display: flex;
   margin: 3rem 6rem;
@@ -58,6 +75,10 @@ import MainImage from "./startpage/main-image.vue"
 }
 
 .search-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
   margin: 0 6rem 3rem calc(6rem - 3rem - 0.5rem); /* subtract width of engine icon on the left, to align input */
 }
 </style>

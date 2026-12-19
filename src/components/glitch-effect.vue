@@ -1,17 +1,47 @@
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from "vue"
+
+import { randomBetween } from "@/utils/random-between"
+
 export interface GlitchEffectProps {
   disabled?: boolean
+  type?: "hover" | "auto"
 }
-defineProps<GlitchEffectProps>()
+const props = withDefaults(defineProps<GlitchEffectProps>(), { type: "hover" })
 
 defineSlots<{
   default: () => unknown
 }>()
+
+const glitching = ref(false)
+let timeout: ReturnType<typeof setTimeout> | undefined
+
+const scheduleGlitch = () => {
+  const delay = randomBetween(1000, 3000)
+  const duration = randomBetween(300, 600)
+
+  timeout = setTimeout(() => {
+    glitching.value = true
+    timeout = setTimeout(() => {
+      glitching.value = false
+      scheduleGlitch()
+    }, duration)
+  }, delay)
+}
+
+onMounted(() => {
+  if (props.type === "auto") scheduleGlitch()
+})
+onBeforeUnmount(() => clearTimeout(timeout))
 </script>
 
 <template>
   <slot v-if="disabled" />
-  <span v-else class="glitch-effect">
+  <span
+    v-else
+    :class="['glitch-effect', type]"
+    :data-glitching="glitching || undefined"
+  >
     <span class="glitch-main"><slot /></span>
     <span class="glitch-a" inert aria-hidden="true"><slot /></span>
     <span class="glitch-b" inert aria-hidden="true"><slot /></span>
@@ -45,8 +75,8 @@ defineSlots<{
   color: var(--color-accent2);
 }
 
-/* Triggered by the interactive parent, so all of it is the hover target */
-:is(:hover, :focus-visible):not(:disabled) > .glitch-effect {
+:is(:hover, :focus-visible):not(:disabled) > .glitch-effect:not(.auto),
+.glitch-effect[data-glitching] {
   @media (prefers-reduced-motion: no-preference) {
     .glitch-main {
       animation: glitch-shake 300ms steps(1) infinite;
