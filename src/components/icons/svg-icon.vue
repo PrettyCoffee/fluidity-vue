@@ -14,6 +14,7 @@ import * as Search from "./icon-search.vue"
 import * as Settings from "./icon-settings.vue"
 import * as Trash from "./icon-trash.vue"
 import * as Undo from "./icon-undo.vue"
+import * as Upload from "./icon-upload.vue"
 import * as X from "./icon-x.vue"
 
 const icons = {
@@ -31,6 +32,7 @@ const icons = {
   settings: Settings,
   trash: Trash,
   undo: Undo,
+  upload: Upload,
   xmark: X,
 }
 </script>
