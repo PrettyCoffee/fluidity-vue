@@ -5,7 +5,7 @@ import { randomBetween } from "@/utils/random-between"
 
 interface GlitchEffectProps {
   disabled?: boolean
-  type?: "hover" | "auto"
+  type?: "hover" | "infinite" | "random"
 }
 const props = withDefaults(defineProps<GlitchEffectProps>(), { type: "hover" })
 
@@ -30,7 +30,7 @@ const scheduleGlitch = () => {
 }
 
 onMounted(() => {
-  if (props.type === "auto") scheduleGlitch()
+  if (props.type === "random") scheduleGlitch()
 })
 onBeforeUnmount(() => clearTimeout(timeout))
 </script>
@@ -40,7 +40,7 @@ onBeforeUnmount(() => clearTimeout(timeout))
   <span
     v-else
     :class="['glitch-effect', type]"
-    :data-glitching="glitching || undefined"
+    :data-glitching="type === 'infinite' || glitching || undefined"
   >
     <span class="glitch-main"><slot /></span>
     <span class="glitch-a" inert aria-hidden="true"><slot /></span>
@@ -75,7 +75,7 @@ onBeforeUnmount(() => clearTimeout(timeout))
   color: var(--color-accent2);
 }
 
-:is(:hover, :focus-visible):not(:disabled) > .glitch-effect:not(.auto),
+:is(:hover, :focus-visible) > .glitch-effect.hover,
 .glitch-effect[data-glitching] {
   @media (prefers-reduced-motion: no-preference) {
     .glitch-main {

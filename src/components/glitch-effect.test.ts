@@ -26,21 +26,31 @@ describe("GlitchEffect", () => {
     expect(wrapper.html()).toBe("<span>Add group</span>")
   })
 
-  describe("auto glitching", () => {
+  it("glitches permanently with the infinite type", () => {
+    const wrapper = mount(GlitchEffect, {
+      props: { type: "infinite" },
+      slots: { default: "Hello" },
+    })
+    expect(wrapper.find(".glitch-effect").attributes("data-glitching")).toBe(
+      "true",
+    )
+  })
+
+  describe("random glitching", () => {
     afterEach(() => {
       vi.useRealTimers()
       vi.restoreAllMocks()
     })
 
     const isGlitching = (wrapper: ReturnType<typeof mount>) =>
-      wrapper.find(".glitch-effect.auto").attributes("data-glitching") ===
+      wrapper.find(".glitch-effect.random").attributes("data-glitching") ===
       "true"
 
     it("glitches briefly after a random delay, then again after a new one", async () => {
       vi.useFakeTimers()
       const random = vi.spyOn(Math, "random").mockReturnValue(0.5)
       const wrapper = mount(GlitchEffect, {
-        props: { type: "auto" },
+        props: { type: "random" },
         slots: { default: "Hello" },
       })
       expect(isGlitching(wrapper)).toBeFalsy()

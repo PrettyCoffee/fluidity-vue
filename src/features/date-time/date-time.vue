@@ -53,13 +53,13 @@ const formatted = computed(() => ({
 <template>
   <div class="date-time">
     <p class="greeting">
-      <GlitchEffect type="auto">{{ greeting }}</GlitchEffect>
+      <GlitchEffect type="random">{{ greeting }}</GlitchEffect>
     </p>
     <time class="time" :datetime="formatted.time.iso">
-      <GlitchEffect type="auto">{{ formatted.time.local }}</GlitchEffect>
+      <GlitchEffect type="random">{{ formatted.time.local }}</GlitchEffect>
     </time>
     <time class="date" :datetime="formatted.date.iso">
-      <GlitchEffect type="auto">{{ formatted.date.local }}</GlitchEffect>
+      <GlitchEffect type="random">{{ formatted.date.local }}</GlitchEffect>
     </time>
   </div>
 </template>
