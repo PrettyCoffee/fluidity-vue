@@ -10,8 +10,8 @@ import SettingsSearch from "@/features/settings-search/settings-search.vue"
 const router = useRouter()
 
 const tabs = [
-  { value: "bookmarks", label: "Bookmarks" },
   { value: "appearance", label: "Appearance" },
+  { value: "bookmarks", label: "Bookmarks" },
   { value: "search", label: "Searchbar" },
 ]
 
@@ -27,7 +27,7 @@ onMounted(() => {
 
 <template>
   <div ref="root" class="settings-layout" @keydown.esc="close">
-    <Tabs.Group class="window" initial-value="bookmarks">
+    <Tabs.Group class="window" initial-value="appearance">
       <header class="top-bar" data-theme-invert>
         <div class="flex-grow">
           <h1>Settings</h1>
