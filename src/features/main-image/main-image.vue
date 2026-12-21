@@ -71,6 +71,7 @@ img {
   border-radius: 1rem;
   object-fit: cover;
   border: 3px solid var(--color-accent2);
+  background: var(--color-accent2);
 
   --shadow-color: color-mix(in srgb, var(--color-accent2) 40%, transparent);
   --shadow: drop-shadow(
