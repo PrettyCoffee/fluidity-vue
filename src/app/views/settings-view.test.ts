@@ -33,7 +33,7 @@ describe("SettingsView", () => {
     expect(wrapper.find("h1").text()).toBe("Settings")
     expect(
       wrapper.findAll("[role=tab]").map(t => accessibleText(t.element)),
-    ).toStrictEqual(["Appearance", "Bookmarks", "Searchbar"])
+    ).toStrictEqual(["Appearance", "Bookmarks", "Searchbar", "Data"])
   })
 
   it("opens the appearance tab and focuses it", async () => {
@@ -51,6 +51,8 @@ describe("SettingsView", () => {
     expect(
       wrapper.find("[role=tabpanel] .settings-search").exists(),
     ).toBeTruthy()
+    await tab(wrapper, "Data").trigger("click")
+    expect(wrapper.find("[role=tabpanel] h2").text()).toBe("Backup")
   })
 
   it("navigates to the startpage when closing", async () => {

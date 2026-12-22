@@ -3,6 +3,7 @@ import * as Brave from "./icon-brave.vue"
 import * as ChevronDown from "./icon-chevron-down.vue"
 import * as ChevronUp from "./icon-chevron-up.vue"
 import * as CircleX from "./icon-circle-x.vue"
+import * as Download from "./icon-download.vue"
 import * as DuckDuckGo from "./icon-duckduckgo.vue"
 import * as Ecosia from "./icon-ecosia.vue"
 import * as Edit from "./icon-edit.vue"
@@ -12,6 +13,7 @@ import { type IconProps } from "./icon-props"
 import * as Save from "./icon-save.vue"
 import * as Search from "./icon-search.vue"
 import * as Settings from "./icon-settings.vue"
+import * as Shredder from "./icon-shredder.vue"
 import * as Trash from "./icon-trash.vue"
 import * as Undo from "./icon-undo.vue"
 import * as Upload from "./icon-upload.vue"
@@ -22,6 +24,7 @@ const icons = {
   "chevron-down": ChevronDown,
   "chevron-up": ChevronUp,
   "circle-x": CircleX,
+  download: Download,
   duckduckgo: DuckDuckGo,
   ecosia: Ecosia,
   edit: Edit,
@@ -30,6 +33,7 @@ const icons = {
   save: Save,
   search: Search,
   settings: Settings,
+  shredder: Shredder,
   trash: Trash,
   undo: Undo,
   upload: Upload,

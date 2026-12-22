@@ -5,6 +5,7 @@ import { useRouter } from "vue-router"
 import { GlitchEffect, IconButton, Tabs } from "@/components"
 import SettingsAppearance from "@/features/settings-appearance/settings-appearance.vue"
 import SettingsBookmarks from "@/features/settings-bookmarks/settings-bookmarks.vue"
+import SettingsData from "@/features/settings-data/settings-data.vue"
 import SettingsSearch from "@/features/settings-search/settings-search.vue"
 
 const router = useRouter()
@@ -13,6 +14,7 @@ const tabs = [
   { value: "appearance", label: "Appearance" },
   { value: "bookmarks", label: "Bookmarks" },
   { value: "search", label: "Searchbar" },
+  { value: "data", label: "Data" },
 ]
 
 const close = () => router.push({ name: "startpage" })
@@ -58,6 +60,9 @@ onMounted(() => {
         </Tabs.Panel>
         <Tabs.Panel value="search" class="panel">
           <SettingsSearch />
+        </Tabs.Panel>
+        <Tabs.Panel value="data" class="panel">
+          <SettingsData />
         </Tabs.Panel>
       </div>
     </Tabs.Group>

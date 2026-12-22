@@ -17,7 +17,7 @@ defineSlots<{
 <template>
   <button class="text-button" :type="type">
     <GlitchEffect :disabled="noGlitch">
-      <SvgIcon v-if="icon" :name="icon" size="1.25rem" />
+      <SvgIcon v-if="icon" :name="icon" size="1.25rem" class="button-icon" />
       <slot />
     </GlitchEffect>
   </button>
@@ -37,7 +37,7 @@ defineSlots<{
   white-space: nowrap;
   color: var(--color-text);
 
-  :deep(svg) {
+  .button-icon {
     margin-right: 0.5rem;
   }
 
