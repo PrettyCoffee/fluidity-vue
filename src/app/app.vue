@@ -2,7 +2,7 @@
 import { watchEffect } from "vue"
 import { RouterView } from "vue-router"
 
-import { GrainFilter } from "@/components"
+import { GrainFilter, ToastList } from "@/components"
 import { useUserConfigStore } from "@/stores/user-config"
 import { syncFaviconColors } from "@/utils/sync-favicon-colors"
 
@@ -25,6 +25,7 @@ watchEffect(() => {
       <component :is="Component" :key="route.path" class="route" />
     </Transition>
   </RouterView>
+  <ToastList />
   <GrainFilter v-if="userConfig.themeConfig.grain" />
 </template>
 

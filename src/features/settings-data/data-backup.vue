@@ -1,12 +1,11 @@
 <script setup lang="ts">
 import { ref } from "vue"
 
-import { SettingsSection, TextButton, InputFile } from "@/components"
+import { SettingsSection, TextButton, InputFile, addToast } from "@/components"
 import { useUserConfigStore } from "@/stores/user-config"
 
 import CategoryCheckboxes from "./components/category-checkboxes.vue"
 import InputRow from "./components/input-row.vue"
-import StatusText from "./components/status-text.vue"
 import { applyBackup } from "./utils/apply-backup"
 import { categories } from "./utils/categories"
 import { download } from "./utils/download"
@@ -16,7 +15,6 @@ import { pickKeys } from "./utils/pick-keys"
 const userConfig = useUserConfigStore()
 
 const selected = ref([...categories.keys])
-const status = ref("")
 
 const exportBackup = () => {
   const backup = pickKeys(userConfig.$state, selected.value)
@@ -26,15 +24,25 @@ const exportBackup = () => {
 const importBackup = (content: string) => {
   const backup = parseBackup(content, selected.value)
   if (!backup) {
-    status.value = "This is not a valid backup."
+    addToast({
+      status: "warn",
+      title: "This is not a valid backup.",
+    })
     return
   }
   if (Object.keys(backup).length === 0) {
-    status.value = "The backup contains none of the selected settings."
+    addToast({
+      status: "warn",
+      title: "The backup contains none of the selected settings.",
+    })
     return
   }
+
   applyBackup(backup)
-  status.value = `Imported ${categories.getIncludedList(backup)}.`
+  addToast({
+    status: "success",
+    title: `Imported ${categories.getIncludedList(backup)}.`,
+  })
 }
 </script>
 
@@ -65,8 +73,6 @@ const importBackup = (content: string) => {
         Create backup
       </TextButton>
     </InputRow>
-
-    <StatusText :status="status" />
   </SettingsSection>
 </template>
 

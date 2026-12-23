@@ -1,4 +1,7 @@
 <script lang="ts">
+import * as BadgeCheck from "./icon-badge-check.vue"
+import * as BadgeWarn from "./icon-badge-warn.vue"
+import * as BadgeX from "./icon-badge-x.vue"
 import * as Brave from "./icon-brave.vue"
 import * as ChevronDown from "./icon-chevron-down.vue"
 import * as ChevronUp from "./icon-chevron-up.vue"
@@ -21,6 +24,9 @@ import * as X from "./icon-x.vue"
 
 const icons = {
   brave: Brave,
+  "badge-check": BadgeCheck,
+  "badge-warn": BadgeWarn,
+  "badge-x": BadgeX,
   "chevron-down": ChevronDown,
   "chevron-up": ChevronUp,
   "circle-x": CircleX,
